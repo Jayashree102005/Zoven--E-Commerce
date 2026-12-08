@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Allura&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --navy-deep: #1F2559;
+  --lilac: #C9B8F0;
+  --pink-blush: #F7C6D9;
+  --rose: #D6458A;
+  --cream: #FFF9F6;
+  --beige: #F7ECF2;
+  --text: #151A3D;
+
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+}
+
+::selection {
+  background: var(--pink-blush);
+  color: var(--text);
+}
+
+@theme {
+  --color-deep: #1F2559;     /* navy: headings, hero, dark sections */
+  --color-sage: #D9CCF7;     /* soft lavender: replaces the old green section bg */
+  --color-blush: #F7C6D9;    /* soft pink: marquee, newsletter, accents */
+  --color-cream: #FFF9F6;
+  --color-beige: #F7ECF2;    /* pink-tinted neutral for chips and image placeholders */
+  --color-ink: #151A3D;
+  --color-rose: #D6458A;     /* new: the magenta from the reference, for primary buttons */
+  --color-lilac: #C9B8F0;    /* new: stronger lavender accent */
+
+  --font-script: 'Allura', cursive;  /* handwritten accents like "New Season" */
+}
