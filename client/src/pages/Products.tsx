@@ -523,7 +523,6 @@ const Products = () => {
 
   // Dynamic active categories from Admin Dashboard.
   const [categoriesData, setCategoriesData] = useState<Category[]>([]);
-  const [loadingCategories, setLoadingCategories] = useState(true);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -586,8 +585,6 @@ const Products = () => {
         setCategoriesData(data.categories);
       } catch (error) {
         console.error("Categories fetch error:", error);
-      } finally {
-        setLoadingCategories(false);
       }
     };
 

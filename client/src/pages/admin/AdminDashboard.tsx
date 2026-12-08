@@ -20,7 +20,6 @@ import {
   LayoutDashboard, Package, ShoppingCart, Users, Layers,
   TrendingUp, Image, Star, CreditCard, Boxes,
   Settings, ChevronRight, ShieldCheck, RefreshCw, AlertCircle,
-  Pencil, Loader2,
 } from "lucide-react";
 
 const API_URL =
@@ -113,57 +112,6 @@ const menuItems = [
   { label: "Inventory" as Section, icon: Boxes, description: "Monitor product stock" },
   { label: "Settings" as Section, icon: Settings, description: "Store and admin settings" },
 ];
-
-const sectionDetails: Record<
-  Exclude<Section, "Dashboard">,
-  { title: string; description: string; icon: typeof Package }
-> = {
-  Products: {
-    title: "Product Management",
-    description: "Add new products, update product information, manage prices and control product availability.",
-    icon: Package,
-  },
-  Categories: {
-    title: "Category Management",
-    description: "Create and organize product categories displayed in your ZOVEN store.",
-    icon: Layers,
-  },
-  Orders: {
-    title: "Order Management",
-    description: "View customer orders, check order details and manage order statuses.",
-    icon: ShoppingCart,
-  },
-  Customers: {
-    title: "Customer Management",
-    description: "View registered customers, their account information and order history.",
-    icon: Users,
-  },
-  "Home Page CMS": {
-    title: "Home Page Content Management",
-    description: "Manage hero banners, headings, subtitles, category images, promotional sections and their display order.",
-    icon: Image,
-  },
-  Reviews: {
-    title: "Review Management",
-    description: "View customer product reviews and manage review visibility.",
-    icon: Star,
-  },
-  Payments: {
-    title: "Payment Management",
-    description: "View demo payment records, payment methods, transaction references and payment statuses.",
-    icon: CreditCard,
-  },
-  Inventory: {
-    title: "Inventory Management",
-    description: "Monitor available stock, identify low-stock products and manage inventory.",
-    icon: Boxes,
-  },
-  Settings: {
-    title: "Store Settings",
-    description: "Manage store information and administrator settings.",
-    icon: Settings,
-  },
-};
 
 const emptyMetrics: DashboardMetrics = {
   totalRevenue: 0,

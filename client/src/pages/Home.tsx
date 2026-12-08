@@ -644,7 +644,7 @@ const Home = () => {
         .filter(
           (p): p is Product =>
             Boolean(p) &&
-            String(p.gender ?? "").toLowerCase() === editFor.toLowerCase()
+            String(p?.gender ?? "").toLowerCase() === editFor.toLowerCase()
         )
       : products;
 
