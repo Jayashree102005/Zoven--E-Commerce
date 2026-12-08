@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.onrender.com/api";
 
 type CartProduct = {
   id: number | string;
@@ -80,9 +80,9 @@ const Cart = () => {
     const updatedCart = cart.map((item) =>
       lineKey(item) === key
         ? {
-            ...item,
-            qty: Math.min(item.qty + 1, item.stock ?? 99),
-          }
+          ...item,
+          qty: Math.min(item.qty + 1, item.stock ?? 99),
+        }
         : item
     );
 
@@ -318,102 +318,103 @@ const Cart = () => {
                   {cart.map((item) => {
                     const key = lineKey(item);
                     return (
-                    <div
-                      key={key}
-                      className="flex flex-col gap-5 border-b border-beige pb-7 last:border-0 last:pb-0 sm:flex-row"
-                    >
-                      <Link
-                        to={`/products/${item.id}`}
-                        className="h-36 w-full shrink-0 overflow-hidden rounded-2xl bg-beige sm:h-36 sm:w-32"
+                      <div
+                        key={key}
+                        className="flex flex-col gap-5 border-b border-beige pb-7 last:border-0 last:pb-0 sm:flex-row"
                       >
-                        <img
-                          src={item.image}
-                          alt={item.name}
-                          className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                        />
-                      </Link>
+                        <Link
+                          to={`/products/${item.id}`}
+                          className="h-36 w-full shrink-0 overflow-hidden rounded-2xl bg-beige sm:h-36 sm:w-32"
+                        >
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                          />
+                        </Link>
 
-                      <div className="flex flex-1 flex-col justify-between gap-4">
-                        <div className="flex items-start justify-between gap-3">
-                          <div>
-                            <p className="text-xs font-bold uppercase tracking-wider text-rose">
-                              {item.category}
-                            </p>
-
-                            <Link
-                              to={`/products/${item.id}`}
-                              className="mt-1 block text-lg font-semibold text-deep transition hover:text-rose"
-                            >
-                              {item.name}
-                            </Link>
-
-                            {item.brand && (
-                              <p className="mt-1 text-xs text-ink/55">
-                                {item.brand}
+                        <div className="flex flex-1 flex-col justify-between gap-4">
+                          <div className="flex items-start justify-between gap-3">
+                            <div>
+                              <p className="text-xs font-bold uppercase tracking-wider text-rose">
+                                {item.category}
                               </p>
-                            )}
 
-                            {(item.color || item.size) && (
-                              <p className="mt-2 text-xs text-ink/65">
-                                {item.color ? `Colour: ${item.color}` : ""}
-                                {item.color && item.size ? " · " : ""}
-                                {item.size ? `Size: ${item.size}` : ""}
-                              </p>
-                            )}
-                          </div>
+                              <Link
+                                to={`/products/${item.id}`}
+                                className="mt-1 block text-lg font-semibold text-deep transition hover:text-rose"
+                              >
+                                {item.name}
+                              </Link>
 
-                          <button
-                            onClick={() => removeItem(key)}
-                            className="rounded-full p-2 text-ink/40 transition hover:bg-blush/40 hover:text-rose"
-                            aria-label={`Remove ${item.name}`}
-                          >
-                            <Trash2 size={18} />
-                          </button>
-                        </div>
-
-                        <div className="flex flex-wrap items-center justify-between gap-4">
-                          <div className="flex items-center rounded-full border border-deep/15">
-                            <button
-                              onClick={() => decreaseQty(key)}
-                              className="p-2.5 text-deep transition hover:bg-beige"
-                              aria-label="Decrease quantity"
-                            >
-                              <Minus size={14} />
-                            </button>
-
-                            <span className="min-w-8 text-center text-sm font-semibold text-ink">
-                              {item.qty}
-                            </span>
-
-                            <button
-                              onClick={() => increaseQty(key)}
-                              disabled={item.qty >= (item.stock ?? 99)}
-                              className="p-2.5 text-deep transition hover:bg-beige disabled:cursor-not-allowed disabled:opacity-30"
-                              aria-label="Increase quantity"
-                            >
-                              <Plus size={14} />
-                            </button>
-                          </div>
-
-                          <div className="text-right">
-                            <p className="text-lg font-bold text-deep">
-                              ₹{(item.price * item.qty).toLocaleString("en-IN")}
-                            </p>
-
-                            {item.originalPrice &&
-                              item.originalPrice > item.price && (
-                                <p className="text-xs text-ink/40 line-through">
-                                  ₹
-                                  {(
-                                    item.originalPrice * item.qty
-                                  ).toLocaleString("en-IN")}
+                              {item.brand && (
+                                <p className="mt-1 text-xs text-ink/55">
+                                  {item.brand}
                                 </p>
                               )}
+
+                              {(item.color || item.size) && (
+                                <p className="mt-2 text-xs text-ink/65">
+                                  {item.color ? `Colour: ${item.color}` : ""}
+                                  {item.color && item.size ? " · " : ""}
+                                  {item.size ? `Size: ${item.size}` : ""}
+                                </p>
+                              )}
+                            </div>
+
+                            <button
+                              onClick={() => removeItem(key)}
+                              className="rounded-full p-2 text-ink/40 transition hover:bg-blush/40 hover:text-rose"
+                              aria-label={`Remove ${item.name}`}
+                            >
+                              <Trash2 size={18} />
+                            </button>
+                          </div>
+
+                          <div className="flex flex-wrap items-center justify-between gap-4">
+                            <div className="flex items-center rounded-full border border-deep/15">
+                              <button
+                                onClick={() => decreaseQty(key)}
+                                className="p-2.5 text-deep transition hover:bg-beige"
+                                aria-label="Decrease quantity"
+                              >
+                                <Minus size={14} />
+                              </button>
+
+                              <span className="min-w-8 text-center text-sm font-semibold text-ink">
+                                {item.qty}
+                              </span>
+
+                              <button
+                                onClick={() => increaseQty(key)}
+                                disabled={item.qty >= (item.stock ?? 99)}
+                                className="p-2.5 text-deep transition hover:bg-beige disabled:cursor-not-allowed disabled:opacity-30"
+                                aria-label="Increase quantity"
+                              >
+                                <Plus size={14} />
+                              </button>
+                            </div>
+
+                            <div className="text-right">
+                              <p className="text-lg font-bold text-deep">
+                                ₹{(item.price * item.qty).toLocaleString("en-IN")}
+                              </p>
+
+                              {item.originalPrice &&
+                                item.originalPrice > item.price && (
+                                  <p className="text-xs text-ink/40 line-through">
+                                    ₹
+                                    {(
+                                      item.originalPrice * item.qty
+                                    ).toLocaleString("en-IN")}
+                                  </p>
+                                )}
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  );})}
+                    );
+                  })}
                 </div>
               </div>
 
@@ -538,9 +539,8 @@ const Cart = () => {
 
                   {couponMessage && (
                     <p
-                      className={`mt-3 text-xs ${
-                        couponError ? "text-red-600" : "text-green-700"
-                      }`}
+                      className={`mt-3 text-xs ${couponError ? "text-red-600" : "text-green-700"
+                        }`}
                     >
                       {couponMessage}
                     </p>

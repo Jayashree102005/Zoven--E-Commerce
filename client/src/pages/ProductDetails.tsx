@@ -36,7 +36,7 @@ type ReviewSummary = {
 };
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.onrender.com/api";
 
 const load = <T,>(key: string, fallback: T): T => {
   try {
@@ -106,10 +106,10 @@ const addToStoredBag = (
     next = bag.map((item) =>
       item === found
         ? {
-            ...item,
-            qty: item.qty + qty,
-            quantity: item.qty + qty,
-          }
+          ...item,
+          qty: item.qty + qty,
+          quantity: item.qty + qty,
+        }
         : item
     );
   } else {
@@ -381,7 +381,7 @@ const ProductDetails = () => {
       ([entry]) => {
         setShowSticky(
           !entry.isIntersecting &&
-            entry.boundingClientRect.top < 0
+          entry.boundingClientRect.top < 0
         );
       },
       { threshold: 0 }
@@ -399,8 +399,8 @@ const ProductDetails = () => {
 
     const productImages = Array.isArray(product.images)
       ? product.images.filter(
-          (image) => typeof image === "string" && image.trim() !== ""
-        )
+        (image) => typeof image === "string" && image.trim() !== ""
+      )
       : [];
 
     if (productImages.length > 0) {
@@ -523,10 +523,10 @@ const ProductDetails = () => {
   const discount =
     product && product.originalPrice > 0
       ? Math.round(
-          ((product.originalPrice - product.price) /
-            product.originalPrice) *
-            100
-        )
+        ((product.originalPrice - product.price) /
+          product.originalPrice) *
+        100
+      )
       : 0;
 
   const savings = product
@@ -748,9 +748,8 @@ const ProductDetails = () => {
 
           {(item.badge || item.isNew) && (
             <span
-              className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold text-white ${
-                item.badge ? "bg-rose" : "bg-deep"
-              }`}
+              className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold text-white ${item.badge ? "bg-rose" : "bg-deep"
+                }`}
             >
               {item.badge ?? "New"}
             </span>
@@ -909,11 +908,10 @@ const ProductDetails = () => {
                       onClick={() => setActiveImage(index)}
                       aria-label={`Show ${img.label}`}
                       aria-pressed={activeImage === index}
-                      className={`h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 bg-beige transition sm:h-20 sm:w-20 ${
-                        activeImage === index
+                      className={`h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 bg-beige transition sm:h-20 sm:w-20 ${activeImage === index
                           ? "border-rose shadow-sm"
                           : "border-transparent opacity-70 hover:opacity-100"
-                      }`}
+                        }`}
                     >
                       <img
                         src={img.src}
@@ -962,9 +960,8 @@ const ProductDetails = () => {
 
                   {(product.badge || product.isNew) && (
                     <span
-                      className={`absolute left-5 top-5 rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-white ${
-                        product.badge ? "bg-rose" : "bg-deep"
-                      }`}
+                      className={`absolute left-5 top-5 rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-white ${product.badge ? "bg-rose" : "bg-deep"
+                        }`}
                     >
                       {product.badge ?? "New arrival"}
                     </span>
@@ -1103,9 +1100,8 @@ const ProductDetails = () => {
               <div>
                 <div className="flex items-center justify-between">
                   <p
-                    className={`text-sm font-bold ${
-                      sizeError ? "text-red-600" : "text-deep"
-                    }`}
+                    className={`text-sm font-bold ${sizeError ? "text-red-600" : "text-deep"
+                      }`}
                   >
                     {product.category === "Footwear"
                       ? "Size (UK)"
@@ -1128,13 +1124,12 @@ const ProductDetails = () => {
                         setSizeError(false);
                       }}
                       aria-pressed={size === selectedSize}
-                      className={`min-w-[52px] rounded-full border px-4 py-2.5 text-xs font-bold transition ${
-                        size === selectedSize
+                      className={`min-w-[52px] rounded-full border px-4 py-2.5 text-xs font-bold transition ${size === selectedSize
                           ? "border-rose bg-rose text-white"
                           : sizeError
                             ? "border-red-300 bg-white text-ink"
                             : "border-deep/15 bg-white text-ink hover:border-rose"
-                      }`}
+                        }`}
                     >
                       {selectedSize}
                     </button>
@@ -1342,9 +1337,8 @@ const ProductDetails = () => {
                       )}
 
                       <label
-                        className={`block w-[120px] cursor-pointer sm:w-[150px] ${
-                          included ? "" : "opacity-45"
-                        }`}
+                        className={`block w-[120px] cursor-pointer sm:w-[150px] ${included ? "" : "opacity-45"
+                          }`}
                       >
                         <div className="relative aspect-square overflow-hidden rounded-2xl bg-beige">
                           <img
@@ -1362,8 +1356,8 @@ const ProductDetails = () => {
                                 setSkipped((currentList) =>
                                   currentList.includes(item.id)
                                     ? currentList.filter(
-                                        (itemId) => itemId !== item.id
-                                      )
+                                      (itemId) => itemId !== item.id
+                                    )
                                     : [...currentList, item.id]
                                 )
                               }
@@ -1421,11 +1415,10 @@ const ProductDetails = () => {
                 role="tab"
                 aria-selected={activeTab === key}
                 onClick={() => setActiveTab(key)}
-                className={`relative pb-4 text-sm font-bold transition ${
-                  activeTab === key
+                className={`relative pb-4 text-sm font-bold transition ${activeTab === key
                     ? "text-rose"
                     : "text-ink/45 hover:text-deep"
-                }`}
+                  }`}
               >
                 {label}
 
@@ -1772,11 +1765,10 @@ const ProductDetails = () => {
             initial={{ opacity: 0, y: 20, x: "-50%" }}
             animate={{ opacity: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, y: 20, x: "-50%" }}
-            className={`fixed left-1/2 z-[120] flex items-center gap-2 rounded-full bg-deep px-6 py-3.5 text-sm font-medium text-white shadow-xl ${
-              showSticky
+            className={`fixed left-1/2 z-[120] flex items-center gap-2 rounded-full bg-deep px-6 py-3.5 text-sm font-medium text-white shadow-xl ${showSticky
                 ? "bottom-24 lg:bottom-6"
                 : "bottom-6"
-            }`}
+              }`}
           >
             <Check size={17} className="text-blush" />
             {toast}

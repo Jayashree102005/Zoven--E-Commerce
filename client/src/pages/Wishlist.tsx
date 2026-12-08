@@ -12,7 +12,7 @@ import {
 import type { Product } from "./Products";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.onrender.com/api";
 
 type BagLine = {
   id: number;
@@ -160,10 +160,10 @@ const Wishlist = () => {
         return current.map((item) =>
           Number(item.id) === Number(product.id) && (item.size ?? "") === size
             ? {
-                ...item,
-                qty: nextQty,
-                quantity: nextQty,
-              }
+              ...item,
+              qty: nextQty,
+              quantity: nextQty,
+            }
             : item
         );
       }
@@ -319,9 +319,8 @@ const Wishlist = () => {
 
                     {(product.badge || product.isNew) && (
                       <span
-                        className={`absolute left-3 top-3 rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white ${
-                          product.badge ? "bg-rose" : "bg-deep"
-                        }`}
+                        className={`absolute left-3 top-3 rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white ${product.badge ? "bg-rose" : "bg-deep"
+                          }`}
                       >
                         {product.badge ?? "New"}
                       </span>

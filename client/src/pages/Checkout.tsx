@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.onrender.com/api";
 
 type CartProduct = {
   id: string;
@@ -894,12 +894,11 @@ const Checkout = () => {
                           handleSelectAddress(saved);
                         }
                       }}
-                      className={`cursor-pointer rounded-2xl border-2 p-5 text-left transition ${
-                        selectedAddressId === saved.id &&
-                        addressChoice === "saved"
+                      className={`cursor-pointer rounded-2xl border-2 p-5 text-left transition ${selectedAddressId === saved.id &&
+                          addressChoice === "saved"
                           ? "border-rose bg-blush/20"
                           : "border-deep/10 hover:border-lilac"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-2">
@@ -957,11 +956,10 @@ const Checkout = () => {
                 type="button"
                 onClick={handleAddNewAddress}
                 disabled={isSubmitting}
-                className={`mb-5 flex w-full items-center gap-3 rounded-2xl border-2 p-4 text-left transition ${
-                  addressChoice === "new"
+                className={`mb-5 flex w-full items-center gap-3 rounded-2xl border-2 p-4 text-left transition ${addressChoice === "new"
                     ? "border-rose bg-blush/20"
                     : "border-dashed border-lilac hover:bg-beige/60"
-                }`}
+                  }`}
               >
                 <PlusCircle size={21} className="text-rose" />
                 <span className="flex-1 text-sm font-bold text-deep">
@@ -1076,11 +1074,10 @@ const Checkout = () => {
                   type="button"
                   onClick={() => setPaymentMethod("CARD")}
                   disabled={isSubmitting}
-                  className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition ${
-                    paymentMethod === "CARD"
+                  className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition ${paymentMethod === "CARD"
                       ? "border-rose bg-blush/25"
                       : "border-deep/10 bg-cream hover:border-rose/50"
-                  } disabled:opacity-50`}
+                    } disabled:opacity-50`}
                 >
                   <CreditCard
                     size={24}
@@ -1100,11 +1097,10 @@ const Checkout = () => {
                   type="button"
                   onClick={() => setPaymentMethod("UPI")}
                   disabled={isSubmitting}
-                  className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition ${
-                    paymentMethod === "UPI"
+                  className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition ${paymentMethod === "UPI"
                       ? "border-rose bg-blush/25"
                       : "border-deep/10 bg-cream hover:border-rose/50"
-                  } disabled:opacity-50`}
+                    } disabled:opacity-50`}
                 >
                   <Smartphone
                     size={24}
@@ -1124,11 +1120,10 @@ const Checkout = () => {
                   type="button"
                   onClick={() => setPaymentMethod("NET_BANKING")}
                   disabled={isSubmitting}
-                  className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition ${
-                    paymentMethod === "NET_BANKING"
+                  className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition ${paymentMethod === "NET_BANKING"
                       ? "border-rose bg-blush/25"
                       : "border-deep/10 bg-cream hover:border-rose/50"
-                  } disabled:opacity-50`}
+                    } disabled:opacity-50`}
                 >
                   <Landmark
                     size={24}
@@ -1442,9 +1437,8 @@ const Checkout = () => {
 
                 {couponMessage && (
                   <p
-                    className={`mt-2 text-xs ${
-                      couponError ? "text-red-600" : "text-green-700"
-                    }`}
+                    className={`mt-2 text-xs ${couponError ? "text-red-600" : "text-green-700"
+                      }`}
                   >
                     {couponMessage}
                   </p>
@@ -1492,13 +1486,12 @@ const Checkout = () => {
 
               {notice && (
                 <div
-                  className={`mt-5 rounded-xl border p-4 text-xs leading-5 ${
-                    notice.toLowerCase().includes("failed") ||
-                    notice.toLowerCase().includes("unable") ||
-                    notice.toLowerCase().includes("error")
+                  className={`mt-5 rounded-xl border p-4 text-xs leading-5 ${notice.toLowerCase().includes("failed") ||
+                      notice.toLowerCase().includes("unable") ||
+                      notice.toLowerCase().includes("error")
                       ? "border-red-200 bg-red-50 text-red-600"
                       : "border-rose/25 bg-blush/30 text-deep"
-                  }`}
+                    }`}
                 >
                   {notice}
                 </div>

@@ -25,7 +25,7 @@ type SettingsTab =
   | "security";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.onrender.com/api";
 
 const defaultSettings = {
   storeName: "ZOVEN",
@@ -182,16 +182,14 @@ export default function AdminSettings() {
       <button
         type="button"
         onClick={() => updateSetting(key, !settings[key])}
-        className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-          settings[key] ? "bg-rose" : "bg-deep/20"
-        }`}
+        className={`relative h-6 w-11 shrink-0 rounded-full transition ${settings[key] ? "bg-rose" : "bg-deep/20"
+          }`}
         aria-label={`Toggle ${title}`}
         aria-pressed={settings[key]}
       >
         <span
-          className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition ${
-            settings[key] ? "left-6" : "left-1"
-          }`}
+          className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition ${settings[key] ? "left-6" : "left-1"
+            }`}
         />
       </button>
     </div>
@@ -259,11 +257,10 @@ export default function AdminSettings() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition ${
-                    selected
+                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition ${selected
                       ? "bg-blush/30 font-semibold text-deep"
                       : "text-ink/65 hover:bg-cream"
-                  }`}
+                    }`}
                 >
                   <Icon
                     size={18}

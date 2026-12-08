@@ -12,7 +12,7 @@ import { motion } from "framer-motion";
 import { GoogleLogin } from "@react-oauth/google";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.onrender.com/api";
 
 const Register = () => {
   const navigate = useNavigate();

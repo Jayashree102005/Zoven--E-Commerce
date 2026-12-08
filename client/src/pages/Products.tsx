@@ -60,7 +60,7 @@ const MAX_PRICE = 20000;
 const PAGE = 12;
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.onrender.com/api";
 
 const hide = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 const heading = { fontFamily: "'Playfair Display', serif" };
@@ -308,9 +308,8 @@ const ProductCard = forwardRef<HTMLElement, CardProps>(
 
         {(p.badge || p.isNew) && (
           <span
-            className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold ${
-              p.badge ? "bg-rose text-white" : "bg-deep text-white"
-            }`}
+            className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold ${p.badge ? "bg-rose text-white" : "bg-deep text-white"
+              }`}
           >
             {p.badge ?? "New"}
           </span>
@@ -331,9 +330,8 @@ const ProductCard = forwardRef<HTMLElement, CardProps>(
           onClick={onLike}
           aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={liked}
-          className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow ${
-            liked ? "text-rose" : "text-deep"
-          }`}
+          className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow ${liked ? "text-rose" : "text-deep"
+            }`}
         >
           <Heart size={16} fill={liked ? "currentColor" : "none"} />
         </motion.button>
@@ -480,11 +478,10 @@ const Rail = ({
               })
             }
             aria-label={d < 0 ? "Scroll left" : "Scroll right"}
-            className={`flex h-9 w-9 items-center justify-center rounded-full border transition ${
-              dark
+            className={`flex h-9 w-9 items-center justify-center rounded-full border transition ${dark
                 ? "border-white/30 hover:bg-rose hover:border-rose"
                 : "border-deep/30 text-deep hover:bg-deep hover:text-white"
-            }`}
+              }`}
           >
             {d < 0 ? <ChevronLeft size={17} /> : <ChevronRight size={17} />}
           </button>
@@ -771,7 +768,7 @@ const Products = () => {
       const categoryMatch =
         category === "All Products" ||
         p.category.trim().toLowerCase() ===
-          category.trim().toLowerCase();
+        category.trim().toLowerCase();
 
       const subCategoryMatch =
         !subCategory || matchesSubCategory(p, subCategory);
@@ -961,32 +958,32 @@ const Products = () => {
 
     const nextBag = existing
       ? bag.map((i) =>
-          i === existing
-            ? {
-                ...i,
-                qty: nextQty,
-                quantity: nextQty,
-              }
-            : i
-        )
+        i === existing
+          ? {
+            ...i,
+            qty: nextQty,
+            quantity: nextQty,
+          }
+          : i
+      )
       : [
-          ...bag,
-          {
-            id: product.id,
-            name: product.name,
-            title: product.name,
-            brand: product.brand,
-            category: product.category,
-            price: product.price,
-            originalPrice: product.originalPrice,
-            image: product.image,
-            img: product.image,
-            color: "",
-            size: finalSize,
-            qty: quantity,
-            quantity,
-          },
-        ];
+        ...bag,
+        {
+          id: product.id,
+          name: product.name,
+          title: product.name,
+          brand: product.brand,
+          category: product.category,
+          price: product.price,
+          originalPrice: product.originalPrice,
+          image: product.image,
+          img: product.image,
+          color: "",
+          size: finalSize,
+          qty: quantity,
+          quantity,
+        },
+      ];
 
     save("bag", nextBag);
     setBag(nextBag);
@@ -1020,62 +1017,62 @@ const Products = () => {
   const chips: Chip[] = [
     ...(category !== "All Products"
       ? [
-          {
-            key: "cat",
-            label: category,
-            clear: () => update({ category: null }),
-          },
-        ]
+        {
+          key: "cat",
+          label: category,
+          clear: () => update({ category: null }),
+        },
+      ]
       : []),
 
     ...(subCategory
       ? [
-          {
-            key: "subcat",
-            label: subCategory,
-            clear: () => update({ category: null }),
-          },
-        ]
+        {
+          key: "subcat",
+          label: subCategory,
+          clear: () => update({ category: null }),
+        },
+      ]
       : []),
 
     ...(search
       ? [
-          {
-            key: "search",
-            label: `"${search}"`,
-            clear: () => setSearch(""),
-          },
-        ]
+        {
+          key: "search",
+          label: `"${search}"`,
+          clear: () => setSearch(""),
+        },
+      ]
       : []),
 
     ...(fitFor
       ? [
-          {
-            key: "for",
-            label: `For ${fitFor.toLowerCase()}`,
-            clear: () => update({ for: null }),
-          },
-        ]
+        {
+          key: "for",
+          label: `For ${fitFor.toLowerCase()}`,
+          clear: () => update({ for: null }),
+        },
+      ]
       : []),
 
     ...(maxPrice < MAX_PRICE
       ? [
-          {
-            key: "max",
-            label: `Under ${inr(maxPrice)}`,
-            clear: () => update({ maxPrice: null }),
-          },
-        ]
+        {
+          key: "max",
+          label: `Under ${inr(maxPrice)}`,
+          clear: () => update({ maxPrice: null }),
+        },
+      ]
       : []),
 
     ...(minPrice > 0
       ? [
-          {
-            key: "min",
-            label: `Above ${inr(minPrice)}`,
-            clear: () => update({ minPrice: null }),
-          },
-        ]
+        {
+          key: "min",
+          label: `Above ${inr(minPrice)}`,
+          clear: () => update({ minPrice: null }),
+        },
+      ]
       : []),
 
     ...selectedBrands.map((b) => ({
@@ -1086,32 +1083,32 @@ const Products = () => {
 
     ...(minRating > 0
       ? [
-          {
-            key: "rating",
-            label: `${minRating}+ stars`,
-            clear: () => update({ rating: null }),
-          },
-        ]
+        {
+          key: "rating",
+          label: `${minRating}+ stars`,
+          clear: () => update({ rating: null }),
+        },
+      ]
       : []),
 
     ...(minDiscount > 0
       ? [
-          {
-            key: "discount",
-            label: `${minDiscount}%+ off`,
-            clear: () => update({ discount: null }),
-          },
-        ]
+        {
+          key: "discount",
+          label: `${minDiscount}%+ off`,
+          clear: () => update({ discount: null }),
+        },
+      ]
       : []),
 
     ...(onlyNew
       ? [
-          {
-            key: "new",
-            label: "New arrivals",
-            clear: () => update({ new: null }),
-          },
-        ]
+        {
+          key: "new",
+          label: "New arrivals",
+          clear: () => update({ new: null }),
+        },
+      ]
       : []),
   ];
 
@@ -1146,9 +1143,8 @@ const Products = () => {
 
   const radio = (on: boolean) => (
     <span
-      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-        on ? "border-rose bg-rose" : "border-ink/25"
-      }`}
+      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${on ? "border-rose bg-rose" : "border-ink/25"
+        }`}
     >
       {on && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
     </span>
@@ -1171,11 +1167,10 @@ const Products = () => {
                   search: null,
                 })
               }
-              className={`flex w-full items-center justify-between text-left text-sm transition ${
-                category === item
+              className={`flex w-full items-center justify-between text-left text-sm transition ${category === item
                   ? "font-semibold text-rose"
                   : "text-ink/65 hover:text-rose"
-              }`}
+                }`}
             >
               <span className="flex items-center gap-2">
                 {category === item && <Check size={15} />}
@@ -1205,11 +1200,10 @@ const Products = () => {
                 key={f}
                 onClick={() => update({ for: f })}
                 aria-pressed={on}
-                className={`rounded-full px-4 py-2 text-xs font-bold transition ${
-                  on
+                className={`rounded-full px-4 py-2 text-xs font-bold transition ${on
                     ? "bg-rose text-white"
                     : "bg-beige text-ink hover:bg-blush"
-                }`}
+                  }`}
               >
                 {f}
               </button>
@@ -1293,11 +1287,10 @@ const Products = () => {
               onClick={() =>
                 update({ rating: r ? String(r) : null })
               }
-              className={`flex w-full items-center gap-2.5 text-sm ${
-                minRating === r
+              className={`flex w-full items-center gap-2.5 text-sm ${minRating === r
                   ? "font-semibold text-rose"
                   : "text-ink/65"
-              }`}
+                }`}
             >
               {radio(minRating === r)}
 
@@ -1325,11 +1318,10 @@ const Products = () => {
               onClick={() =>
                 update({ discount: d ? String(d) : null })
               }
-              className={`flex w-full items-center gap-2.5 text-sm ${
-                minDiscount === d
+              className={`flex w-full items-center gap-2.5 text-sm ${minDiscount === d
                   ? "font-semibold text-rose"
                   : "text-ink/65"
-              }`}
+                }`}
             >
               {radio(minDiscount === d)}
               {d === 0 ? "Any discount" : `${d}% or more`}
@@ -1476,12 +1468,11 @@ const Products = () => {
                     className="group flex w-[76px] shrink-0 flex-col items-center gap-2 sm:w-24"
                   >
                     <span
-                      className={`flex h-16 w-16 items-center justify-center overflow-hidden rounded-full ring-2 ring-offset-2 ring-offset-beige transition-all duration-300 group-hover:-translate-y-1 sm:h-20 sm:w-20 ${
-                        active ? "ring-rose" : "ring-transparent"
-                      }`}
+                      className={`flex h-16 w-16 items-center justify-center overflow-hidden rounded-full ring-2 ring-offset-2 ring-offset-beige transition-all duration-300 group-hover:-translate-y-1 sm:h-20 sm:w-20 ${active ? "ring-rose" : "ring-transparent"
+                        }`}
                     >
                       {item !== "All Products" &&
-                      categoryItem?.image ? (
+                        categoryItem?.image ? (
                         <img
                           src={categoryItem.image}
                           alt={item}
@@ -1496,9 +1487,8 @@ const Products = () => {
                     </span>
 
                     <span
-                      className={`text-center text-xs font-semibold leading-tight ${
-                        active ? "text-rose" : "text-ink/70"
-                      }`}
+                      className={`text-center text-xs font-semibold leading-tight ${active ? "text-rose" : "text-ink/70"
+                        }`}
                     >
                       {item}
 
@@ -1747,9 +1737,8 @@ const Products = () => {
                     <div className="h-1.5 w-56 overflow-hidden rounded-full bg-beige">
                       <motion.div
                         animate={{
-                          width: `${
-                            (visible.length / filtered.length) * 100
-                          }%`,
+                          width: `${(visible.length / filtered.length) * 100
+                            }%`,
                         }}
                         transition={{ duration: 0.6, ease }}
                         className="h-full rounded-full bg-rose"
@@ -2063,11 +2052,10 @@ const Products = () => {
                             key={sz}
                             onClick={() => setSize(sz)}
                             aria-pressed={size === sz}
-                            className={`h-10 min-w-10 rounded-full px-3 text-xs font-bold transition ${
-                              size === sz
+                            className={`h-10 min-w-10 rounded-full px-3 text-xs font-bold transition ${size === sz
                                 ? "bg-rose text-white"
                                 : "bg-beige hover:bg-blush"
-                            }`}
+                              }`}
                           >
                             {sz}
                           </button>

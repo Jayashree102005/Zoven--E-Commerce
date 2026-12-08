@@ -105,7 +105,7 @@ type Props = {
 };
 
 const API_URL =
-    import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+    import.meta.env.VITE_API_URL || "https://zoven-e-commerce.onrender.com/api";
 
 const DEFAULT_CONTENT: HomepageContent = {
     hero: {
@@ -284,11 +284,10 @@ function Section({
                 <button
                     type="button"
                     onClick={() => setIsEditing((prev) => !prev)}
-                    className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                        isEditing
+                    className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${isEditing
                             ? "border border-beige bg-white text-deep hover:bg-beige"
                             : "bg-rose text-white hover:bg-deep"
-                    }`}
+                        }`}
                 >
                     {isEditing ? "Close" : "Edit"}
                 </button>

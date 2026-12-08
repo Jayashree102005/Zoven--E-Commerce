@@ -90,7 +90,7 @@ const lookItems = [
   { id: 11, x: "63%", y: "33%" }, { id: 8, x: "72%", y: "88%" },
 ];
 const lookbook = ["photo-1515886657613-9f3515b0c78f", "photo-1490481651871-ab68de25d43d", "photo-1529139574466-a303027c1d8b", "photo-1496747611176-843222e1e57c", "photo-1469334031218-e382a71b716b", "photo-1507679799987-c73779587ccf"];
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const API_URL = import.meta.env.VITE_API_URL || "https://zoven-e-commerce.onrender.com/api";
 
 type HomepageCMS = {
   hero?: {
@@ -281,15 +281,15 @@ const Home = () => {
   const [catalogProducts, setCatalogProducts] = useState<Product[]>([]);
   const [homepageContent, setHomepageContent] = useState<HomepageCMS | null>(null);
   type Category = {
-  id: number;
-  name: string;
-  description: string;
-  image: string;
-  displayOrder: number;
-  itemCount: number;
-};
+    id: number;
+    name: string;
+    description: string;
+    image: string;
+    displayOrder: number;
+    itemCount: number;
+  };
 
-const [categories, setCategories] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const [productsError, setProductsError] = useState("");
 
@@ -386,7 +386,7 @@ const [categories, setCategories] = useState<Category[]>([]);
     mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5);
   };
 
-  
+
   // collections rail
   const rail = useRef<HTMLDivElement>(null);
   const railInView = useInView(rail, { once: true, margin: "-60px" });
@@ -464,10 +464,10 @@ const [categories, setCategories] = useState<Category[]>([]);
     const nextBag = existing
       ? bag.map((i) => (i === existing ? { ...i, qty: nextQty, quantity: nextQty } : i))
       : [...bag, {
-          id: p.id, name: p.name, title: p.name, brand: p.brand, category: p.category,
-          price: p.price, originalPrice: p.originalPrice, image: p.image, img: p.image,
-          color: selectedColor, size: finalSize, qty: quantity, quantity,
-        }];
+        id: p.id, name: p.name, title: p.name, brand: p.brand, category: p.category,
+        price: p.price, originalPrice: p.originalPrice, image: p.image, img: p.image,
+        color: selectedColor, size: finalSize, qty: quantity, quantity,
+      }];
     writeBag(nextBag);
     setToast(`${quantity > 1 ? `${quantity} × ` : ""}${p.name} added to bag`);
     return true;
@@ -494,10 +494,10 @@ const [categories, setCategories] = useState<Category[]>([]);
       bag = existing
         ? bag.map((i) => (i === existing ? { ...i, qty: nextQty, quantity: nextQty } : i))
         : [...bag, {
-            id: p.id, name: p.name, title: p.name, brand: p.brand, category: p.category,
-            price: p.price, originalPrice: p.originalPrice, image: p.image, img: p.image,
-            color: selectedColor, size: finalSize, qty: 1, quantity: 1,
-          }];
+          id: p.id, name: p.name, title: p.name, brand: p.brand, category: p.category,
+          price: p.price, originalPrice: p.originalPrice, image: p.image, img: p.image,
+          color: selectedColor, size: finalSize, qty: 1, quantity: 1,
+        }];
       added++;
     }
     writeBag(bag);
@@ -513,7 +513,7 @@ const [categories, setCategories] = useState<Category[]>([]);
     return catalogProducts[(Math.max(1, id) - 1) % catalogProducts.length]!;
   };
 
-    // Fresh Picks automatic products — Gender based
+  // Fresh Picks automatic products — Gender based
   const products = (() => {
     const genderProducts = catalogProducts.filter(
       (p) => String(p.gender ?? "").toLowerCase() === editFor.toLowerCase()
@@ -565,8 +565,8 @@ const [categories, setCategories] = useState<Category[]>([]);
   const cmsDealProducts =
     cmsDealIds && cmsDealIds.length > 0
       ? cmsDealIds
-          .map((id) => catalogProducts.find((p) => Number(p.id) === Number(id)))
-          .filter((p): p is NonNullable<typeof p> => Boolean(p))
+        .map((id) => catalogProducts.find((p) => Number(p.id) === Number(id)))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p))
       : [];
 
   const topDealProducts =
@@ -589,13 +589,13 @@ const [categories, setCategories] = useState<Category[]>([]);
 
   const homepageVibes = Array.isArray(homepageContent?.vibes)
     ? homepageContent!.vibes!
-        .filter((item) => item.isActive)
-        .map((item, index) => ({
-          n: item.title,
-          d: item.subtitle,
-          local: item.image || vibes[index % vibes.length].local,
-          i: vibes[index % vibes.length]?.i ?? vibes[0].i,
-        }))
+      .filter((item) => item.isActive)
+      .map((item, index) => ({
+        n: item.title,
+        d: item.subtitle,
+        local: item.image || vibes[index % vibes.length].local,
+        i: vibes[index % vibes.length]?.i ?? vibes[0].i,
+      }))
     : vibes;
 
   const homepageBudgetCards = Array.isArray(homepageContent?.budgetCards)
@@ -611,17 +611,17 @@ const [categories, setCategories] = useState<Category[]>([]);
 
   const displayBudgetCards = homepageBudgetCards
     ? homepageBudgetCards.map((item, index) => ({
-        t: item.title,
-        a: item.maxPrice !== undefined
-          ? inr(item.maxPrice)
-          : item.minPrice !== undefined
-            ? `${inr(item.minPrice)}+`
-            : item.title,
-        tag: item.tag,
-        d: item.description,
-        to: `/products?${item.maxPrice !== undefined ? `maxPrice=${item.maxPrice}` : item.minPrice !== undefined ? `minPrice=${item.minPrice}` : ""}`,
-        ...cmsBudgetStyles[index % cmsBudgetStyles.length],
-      }))
+      t: item.title,
+      a: item.maxPrice !== undefined
+        ? inr(item.maxPrice)
+        : item.minPrice !== undefined
+          ? `${inr(item.minPrice)}+`
+          : item.title,
+      tag: item.tag,
+      d: item.description,
+      to: `/products?${item.maxPrice !== undefined ? `maxPrice=${item.maxPrice}` : item.minPrice !== undefined ? `minPrice=${item.minPrice}` : ""}`,
+      ...cmsBudgetStyles[index % cmsBudgetStyles.length],
+    }))
     : budgets;
 
   const cmsCoupon = homepageContent?.coupon;
@@ -630,29 +630,29 @@ const [categories, setCategories] = useState<Category[]>([]);
     : "";
   const couponIsActive = cmsCoupon?.isActive !== false;
 
-    const freshPickIds = homepageContent?.freshPicks?.productIds;
+  const freshPickIds = homepageContent?.freshPicks?.productIds;
 
   const cmsFreshPicks =
     homepageContent?.freshPicks?.isActive !== false &&
-    Array.isArray(freshPickIds)
+      Array.isArray(freshPickIds)
       ? freshPickIds
-          .map((id) =>
-            catalogProducts.find(
-              (p) => Number(p.id) === Number(id)
-            )
+        .map((id) =>
+          catalogProducts.find(
+            (p) => Number(p.id) === Number(id)
           )
-          .filter(
-            (p): p is Product =>
-              Boolean(p) &&
-              String(p.gender ?? "").toLowerCase() === editFor.toLowerCase()
-          )
+        )
+        .filter(
+          (p): p is Product =>
+            Boolean(p) &&
+            String(p.gender ?? "").toLowerCase() === editFor.toLowerCase()
+        )
       : products;
 
   const styledIds = homepageContent?.styledByYou?.productIds;
   const styledProducts = homepageContent?.styledByYou?.isActive !== false && Array.isArray(styledIds)
     ? styledIds
-        .map((id) => catalogProducts.find((p) => Number(p.id) === Number(id)))
-        .filter((p): p is Product => Boolean(p))
+      .map((id) => catalogProducts.find((p) => Number(p.id) === Number(id)))
+      .filter((p): p is Product => Boolean(p))
     : catalogProducts.slice(0, 6);
 
   const lookProducts = (() => {
@@ -673,7 +673,7 @@ const [categories, setCategories] = useState<Category[]>([]);
     product: lookProducts[idx] ?? byId(l.id),
   }));
 
-   const shown =
+  const shown =
     tab === "All"
       ? cmsFreshPicks
       : cmsFreshPicks.filter((p) => p.category === tab);
@@ -717,155 +717,155 @@ const [categories, setCategories] = useState<Category[]>([]);
       <div className="overflow-x-clip bg-cream text-ink">
         <motion.div style={{ scaleX: bar }} className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-rose" />
 
-        
-{/* HERO */}
-<section
-  onMouseMove={onMove}
-  className="relative overflow-hidden bg-gradient-to-br from-[#FDE9F2] via-[#FFF9F6] to-[#EDE2FB] text-deep"
->
-  {/* Background decorations */}
-  <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-blush/55 blur-2xl" />
-  <div aria-hidden className="pointer-events-none absolute -right-24 top-12 h-[440px] w-[440px] rounded-full bg-lilac/45 blur-2xl" />
-  <div aria-hidden className="pointer-events-none absolute left-[38%] top-[18%] hidden text-4xl text-rose/45 md:block">✦</div>
 
-  <div className="relative mx-auto grid max-w-[1400px] items-center gap-4 px-5 pt-4 md:grid-cols-[0.92fr_1.3fr] lg:px-10">
+        {/* HERO */}
+        <section
+          onMouseMove={onMove}
+          className="relative overflow-hidden bg-gradient-to-br from-[#FDE9F2] via-[#FFF9F6] to-[#EDE2FB] text-deep"
+        >
+          {/* Background decorations */}
+          <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-blush/55 blur-2xl" />
+          <div aria-hidden className="pointer-events-none absolute -right-24 top-12 h-[440px] w-[440px] rounded-full bg-lilac/45 blur-2xl" />
+          <div aria-hidden className="pointer-events-none absolute left-[38%] top-[18%] hidden text-4xl text-rose/45 md:block">✦</div>
 
-    {/* LEFT CONTENT - ORIGINAL FONT SIZES */}
-    <div className="relative z-10 pb-8 md:py-10">
+          <div className="relative mx-auto grid max-w-[1400px] items-center gap-4 px-5 pt-4 md:grid-cols-[0.92fr_1.3fr] lg:px-10">
 
-      <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease }}
-        className="font-script -rotate-3 text-5xl text-rose sm:text-6xl"
-      >
-        {homepageContent?.hero?.eyebrow || "New season"}
-      </motion.p>
+            {/* LEFT CONTENT - ORIGINAL FONT SIZES */}
+            <div className="relative z-10 pb-8 md:py-10">
 
-      <h1 className="mt-2 text-5xl font-semibold leading-[1.03] sm:text-7xl">
-        {(homepageContent?.hero?.title || "Styled for\nmen & women.")
-          .split("\n")
-          .map((line, i) => (
-            <span key={`${line}-${i}`} className="block overflow-hidden pb-1">
-              <motion.span
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{
-                  delay: 0.15 + i * 0.12,
-                  duration: 0.9,
-                  ease,
-                }}
-                className="block"
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease }}
+                className="font-script -rotate-3 text-5xl text-rose sm:text-6xl"
               >
-                {line}
-              </motion.span>
-            </span>
-          ))}
-      </h1>
+                {homepageContent?.hero?.eyebrow || "New season"}
+              </motion.p>
 
-      <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.7, ease }}
-        className="mt-5 max-w-md text-base leading-7 text-ink/70"
-      >
-        {homepageContent?.hero?.description || "Apparel, footwear, bags, watches, eyewear and jewellery. Curated collections for men and women."}
-      </motion.p>
+              <h1 className="mt-2 text-5xl font-semibold leading-[1.03] sm:text-7xl">
+                {(homepageContent?.hero?.title || "Styled for\nmen & women.")
+                  .split("\n")
+                  .map((line, i) => (
+                    <span key={`${line}-${i}`} className="block overflow-hidden pb-1">
+                      <motion.span
+                        initial={{ y: "110%" }}
+                        animate={{ y: 0 }}
+                        transition={{
+                          delay: 0.15 + i * 0.12,
+                          duration: 0.9,
+                          ease,
+                        }}
+                        className="block"
+                      >
+                        {line}
+                      </motion.span>
+                    </span>
+                  ))}
+              </h1>
 
-      {/* ORIGINAL BUTTONS */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.65, duration: 0.7, ease }}
-        className="mt-8 flex flex-wrap items-center gap-3"
-      >
-        <Link
-          to="/products?sort=new"
-          className="group inline-flex items-center gap-3 rounded-full bg-rose py-2.5 pl-6 pr-2.5 text-sm font-bold text-white shadow-lg shadow-rose/25 transition hover:-translate-y-1 hover:bg-deep"
-        >
-          {homepageContent?.hero?.primaryButton || "Shop the collection"}
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-rose transition-transform group-hover:rotate-45">
-            <ArrowUpRight size={16} />
-          </span>
-        </Link>
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 0.7, ease }}
+                className="mt-5 max-w-md text-base leading-7 text-ink/70"
+              >
+                {homepageContent?.hero?.description || "Apparel, footwear, bags, watches, eyewear and jewellery. Curated collections for men and women."}
+              </motion.p>
 
-        <Link
-          to="/categories"
-          className="rounded-full border border-deep/25 bg-white/60 px-6 py-3 text-sm font-bold backdrop-blur-sm transition hover:bg-deep hover:text-white"
-        >
-          {homepageContent?.hero?.secondaryButton || "Browse categories"}
-        </Link>
-      </motion.div>
+              {/* ORIGINAL BUTTONS */}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.65, duration: 0.7, ease }}
+                className="mt-8 flex flex-wrap items-center gap-3"
+              >
+                <Link
+                  to="/products?sort=new"
+                  className="group inline-flex items-center gap-3 rounded-full bg-rose py-2.5 pl-6 pr-2.5 text-sm font-bold text-white shadow-lg shadow-rose/25 transition hover:-translate-y-1 hover:bg-deep"
+                >
+                  {homepageContent?.hero?.primaryButton || "Shop the collection"}
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-rose transition-transform group-hover:rotate-45">
+                    <ArrowUpRight size={16} />
+                  </span>
+                </Link>
 
-      {/* ORIGINAL STATS */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.9 }}
-        className="mt-10 flex flex-wrap gap-x-10 gap-y-4"
-      >
-        {[
-          { a: "50K+", b: "Happy customers" },
-          { a: "4.8★", b: "Average rating" },
-          { a: "7 days", b: "Free exchanges" },
-        ].map((x) => (
-          <div key={x.b}>
-            <p className="text-2xl font-semibold text-deep">{x.a}</p>
-            <p className="text-xs text-ink/60">{x.b}</p>
+                <Link
+                  to="/categories"
+                  className="rounded-full border border-deep/25 bg-white/60 px-6 py-3 text-sm font-bold backdrop-blur-sm transition hover:bg-deep hover:text-white"
+                >
+                  {homepageContent?.hero?.secondaryButton || "Browse categories"}
+                </Link>
+              </motion.div>
+
+              {/* ORIGINAL STATS */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.9 }}
+                className="mt-10 flex flex-wrap gap-x-10 gap-y-4"
+              >
+                {[
+                  { a: "50K+", b: "Happy customers" },
+                  { a: "4.8★", b: "Average rating" },
+                  { a: "7 days", b: "Free exchanges" },
+                ].map((x) => (
+                  <div key={x.b}>
+                    <p className="text-2xl font-semibold text-deep">{x.a}</p>
+                    <p className="text-xs text-ink/60">{x.b}</p>
+                  </div>
+                ))}
+              </motion.div>
+            </div>
+
+            {/* RIGHT SIDE - FULL MODEL IMAGE */}
+            <motion.div
+              style={{ x: px, y: py }}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3, duration: 1, ease }}
+              className="relative flex h-[340px] w-full items-end justify-end self-end sm:h-[420px] lg:h-[500px] xl:h-[540px]"
+            >
+              {/* Decorative ring behind woman */}
+              <motion.div
+                animate={{ scale: [1, 1.03, 1] }}
+                transition={{ duration: 6, repeat: Infinity }}
+                className="pointer-events-none absolute -right-12 top-2 h-[340px] w-[340px] rounded-full border border-rose/30 sm:h-[460px] sm:w-[460px]"
+              />
+
+              {/* Transparent PNG cutout aligned flush to bottom */}
+              <div className="relative flex h-full w-full items-end justify-end">
+                <Pic
+                  png="/banners/hero.png"
+                  src={img("photo-1469334031218-e382a71b716b", 1000)}
+                  alt="Men and women wearing the latest fashion collection"
+                  className="h-full w-full object-contain object-bottom md:object-right-bottom"
+                />
+              </div>
+
+              {/* Rotating badge */}
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+                className="absolute right-2 top-0 z-10 h-24 w-24 sm:right-4 sm:top-2 sm:h-28 sm:w-28"
+              >
+                <svg viewBox="0 0 100 100" className="h-full w-full drop-shadow-md">
+                  <circle cx="50" cy="50" r="48" className="fill-rose" />
+                  <defs>
+                    <path
+                      id="c"
+                      d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"
+                    />
+                  </defs>
+                  <text className="fill-white text-[9.5px] font-bold">
+                    <textPath href="#c">
+                      style for men &amp; women • style for men &amp; women •
+                    </textPath>
+                  </text>
+                </svg>
+              </motion.div>
+            </motion.div>
           </div>
-        ))}
-      </motion.div>
-    </div>
-
-    {/* RIGHT SIDE - FULL MODEL IMAGE */}
-    <motion.div
-      style={{ x: px, y: py }}
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 0.3, duration: 1, ease }}
-      className="relative flex h-[340px] w-full items-end justify-end self-end sm:h-[420px] lg:h-[500px] xl:h-[540px]"
-    >
-      {/* Decorative ring behind woman */}
-      <motion.div
-        animate={{ scale: [1, 1.03, 1] }}
-        transition={{ duration: 6, repeat: Infinity }}
-        className="pointer-events-none absolute -right-12 top-2 h-[340px] w-[340px] rounded-full border border-rose/30 sm:h-[460px] sm:w-[460px]"
-      />
-
-      {/* Transparent PNG cutout aligned flush to bottom */}
-      <div className="relative flex h-full w-full items-end justify-end">
-        <Pic
-          png="/banners/hero.png"
-          src={img("photo-1469334031218-e382a71b716b", 1000)}
-          alt="Men and women wearing the latest fashion collection"
-          className="h-full w-full object-contain object-bottom md:object-right-bottom"
-        />
-      </div>
-
-      {/* Rotating badge */}
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-        className="absolute right-2 top-0 z-10 h-24 w-24 sm:right-4 sm:top-2 sm:h-28 sm:w-28"
-      >
-        <svg viewBox="0 0 100 100" className="h-full w-full drop-shadow-md">
-          <circle cx="50" cy="50" r="48" className="fill-rose" />
-          <defs>
-            <path
-              id="c"
-              d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"
-            />
-          </defs>
-          <text className="fill-white text-[9.5px] font-bold">
-            <textPath href="#c">
-              style for men &amp; women • style for men &amp; women •
-            </textPath>
-          </text>
-        </svg>
-      </motion.div>
-    </motion.div>
-  </div>
-</section>
+        </section>
 
         {/* MARQUEE */}
         <div className="overflow-hidden bg-blush py-4" aria-hidden>
@@ -1012,106 +1012,106 @@ const [categories, setCategories] = useState<Category[]>([]);
 
         {/* THE EDIT */}
         {freshPicksIsActive && (
-        <section className="bg-beige py-20">
-          <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-            <motion.div {...view} className="mb-6 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="font-script text-5xl text-rose">Fresh picks</p>
-                <h2 className="text-4xl font-semibold text-deep sm:text-5xl">The edit</h2>
-                <div className="mt-4 inline-flex rounded-full bg-white p-1 shadow-[0_1px_3px_rgba(31,37,89,0.08)]" role="tablist" aria-label="Switch collection by fit">
-                  {([
-                    { key: "Women", label: "For Her" },
-                    { key: "Men", label: "For Him" },
-                  ] as const).map((item) => {
-                    const active = editFor === item.key;
-                    return (
-                      <button
-                        key={item.key}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setEditFor(item.key)}
-                        className="relative rounded-full px-5 py-2 text-xs font-bold transition"
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId="edit-fit-pill"
-                            className="absolute inset-0 rounded-full bg-rose"
-                            transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                          />
-                        )}
-                        <span className={`relative ${active ? "text-white" : "text-ink/70 hover:text-deep"}`}>
-                          {item.label}
-                        </span>
-                      </button>
-                    );
-                  })}
+          <section className="bg-beige py-20">
+            <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
+              <motion.div {...view} className="mb-6 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="font-script text-5xl text-rose">Fresh picks</p>
+                  <h2 className="text-4xl font-semibold text-deep sm:text-5xl">The edit</h2>
+                  <div className="mt-4 inline-flex rounded-full bg-white p-1 shadow-[0_1px_3px_rgba(31,37,89,0.08)]" role="tablist" aria-label="Switch collection by fit">
+                    {([
+                      { key: "Women", label: "For Her" },
+                      { key: "Men", label: "For Him" },
+                    ] as const).map((item) => {
+                      const active = editFor === item.key;
+                      return (
+                        <button
+                          key={item.key}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => setEditFor(item.key)}
+                          className="relative rounded-full px-5 py-2 text-xs font-bold transition"
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId="edit-fit-pill"
+                              className="absolute inset-0 rounded-full bg-rose"
+                              transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                            />
+                          )}
+                          <span className={`relative ${active ? "text-white" : "text-ink/70 hover:text-deep"}`}>
+                            {item.label}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
 
-              <Link to={`/products?for=${editFor}`} className="flex items-center gap-2 text-sm font-bold text-deep transition-all hover:gap-4 hover:text-rose">
-                Shop all <ArrowRight size={16} />
-              </Link>
-            </motion.div>
-            <div className={`mb-8 flex gap-2 overflow-x-auto ${hide}`} role="tablist" aria-label="Filter products">
-              {["All", ...cats.map((c) => c.n)].map((t) => (
-                <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className="relative shrink-0 rounded-full px-5 py-2.5 text-xs font-bold">
-                  {tab === t && <motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-deep" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
-                  <span className={`relative ${tab === t ? "text-white" : "text-ink/70"}`}>{t}</span>
-                </button>
-              ))}
-            </div>
-            <motion.div layout className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              <AnimatePresence mode="popLayout">
-                {shown.map((p) => (
-                  <motion.div layout key={`${editFor}-${p.id}`} initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: 0.4, ease }} className="flex flex-col [&>div]:flex-1">
-                    <Card p={p} liked={wish.includes(p.id)} onLike={() => like(p.id)} onAdd={() => add(p)} onBuy={() => buyNow(p)} onQuick={() => openQuick(p)} />
-                  </motion.div>
+                <Link to={`/products?for=${editFor}`} className="flex items-center gap-2 text-sm font-bold text-deep transition-all hover:gap-4 hover:text-rose">
+                  Shop all <ArrowRight size={16} />
+                </Link>
+              </motion.div>
+              <div className={`mb-8 flex gap-2 overflow-x-auto ${hide}`} role="tablist" aria-label="Filter products">
+                {["All", ...cats.map((c) => c.n)].map((t) => (
+                  <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className="relative shrink-0 rounded-full px-5 py-2.5 text-xs font-bold">
+                    {tab === t && <motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-deep" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
+                    <span className={`relative ${tab === t ? "text-white" : "text-ink/70"}`}>{t}</span>
+                  </button>
                 ))}
-              </AnimatePresence>
-            </motion.div>
-          </div>
-        </section>
+              </div>
+              <motion.div layout className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+                <AnimatePresence mode="popLayout">
+                  {shown.map((p) => (
+                    <motion.div layout key={`${editFor}-${p.id}`} initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: 0.4, ease }} className="flex flex-col [&>div]:flex-1">
+                      <Card p={p} liked={wish.includes(p.id)} onLike={() => like(p.id)} onAdd={() => add(p)} onBuy={() => buyNow(p)} onQuick={() => openQuick(p)} />
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
+            </div>
+          </section>
         )}
 
         {/* DEALS OF THE DAY */}
         {dealIsActive && (
-        <section className="mx-auto max-w-[1400px] px-4 py-20 sm:px-8">
-          <motion.div {...view} className="grid items-center gap-8 rounded-[2rem] bg-lilac/40 p-6 sm:p-10 lg:grid-cols-[1fr_1.7fr]">
-            <div className="flex flex-col justify-center">
-              <p className="font-script text-5xl text-rose">Today only</p>
-              <h2 className="text-4xl font-semibold text-deep sm:text-5xl">Deals of the day</h2>
-              <p className="mt-2 text-sm text-ink/65">Prices reset at midnight.</p>
-              <div className="mt-6 flex items-center gap-2" aria-label="Time left">
-                {[hh, mm, ss].map((v, i) => (
-                  <span key={i} className="flex items-center gap-2">
-                    <span className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-deep text-xl font-bold tabular-nums text-white">
-                      <AnimatePresence mode="wait" initial={false}>
-                        <motion.span key={v} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -12, opacity: 0 }} transition={{ duration: 0.14 }}>{v}</motion.span>
-                      </AnimatePresence>
+          <section className="mx-auto max-w-[1400px] px-4 py-20 sm:px-8">
+            <motion.div {...view} className="grid items-center gap-8 rounded-[2rem] bg-lilac/40 p-6 sm:p-10 lg:grid-cols-[1fr_1.7fr]">
+              <div className="flex flex-col justify-center">
+                <p className="font-script text-5xl text-rose">Today only</p>
+                <h2 className="text-4xl font-semibold text-deep sm:text-5xl">Deals of the day</h2>
+                <p className="mt-2 text-sm text-ink/65">Prices reset at midnight.</p>
+                <div className="mt-6 flex items-center gap-2" aria-label="Time left">
+                  {[hh, mm, ss].map((v, i) => (
+                    <span key={i} className="flex items-center gap-2">
+                      <span className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-deep text-xl font-bold tabular-nums text-white">
+                        <AnimatePresence mode="wait" initial={false}>
+                          <motion.span key={v} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -12, opacity: 0 }} transition={{ duration: 0.14 }}>{v}</motion.span>
+                        </AnimatePresence>
+                      </span>
+                      {i < 2 && <span className="font-bold text-deep">:</span>}
                     </span>
-                    {i < 2 && <span className="font-bold text-deep">:</span>}
-                  </span>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-3">
-              {topDealProducts.map((p) => (
-                <div key={p.id} className="group overflow-hidden rounded-3xl bg-white">
-                  <Link to={`/products/${p.id}`} className="block aspect-square overflow-hidden"><img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" /></Link>
-                  <div className="p-4">
-                    <p className="line-clamp-1 text-sm font-semibold">{p.name}</p>
-                    <p className="mt-1 text-sm"><span className="font-bold text-rose">{inr(getDealPrice(p))}</span> <span className="text-xs text-ink/45 line-through">{inr(p.originalPrice)}</span></p>
-                    <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      <button onClick={() => add({ ...p, price: getDealPrice(p) })} className="rounded-full bg-blush py-2 text-xs font-bold text-ink transition hover:bg-rose hover:text-white">Add to bag</button>
-                      <button onClick={() => buyNow({ ...p, price: getDealPrice(p) })} className="rounded-full bg-deep py-2 text-xs font-bold text-white transition hover:bg-rose">Buy now</button>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {topDealProducts.map((p) => (
+                  <div key={p.id} className="group overflow-hidden rounded-3xl bg-white">
+                    <Link to={`/products/${p.id}`} className="block aspect-square overflow-hidden"><img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" /></Link>
+                    <div className="p-4">
+                      <p className="line-clamp-1 text-sm font-semibold">{p.name}</p>
+                      <p className="mt-1 text-sm"><span className="font-bold text-rose">{inr(getDealPrice(p))}</span> <span className="text-xs text-ink/45 line-through">{inr(p.originalPrice)}</span></p>
+                      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <button onClick={() => add({ ...p, price: getDealPrice(p) })} className="rounded-full bg-blush py-2 text-xs font-bold text-ink transition hover:bg-rose hover:text-white">Add to bag</button>
+                        <button onClick={() => buyNow({ ...p, price: getDealPrice(p) })} className="rounded-full bg-deep py-2 text-xs font-bold text-white transition hover:bg-rose">Buy now</button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </section>
+                ))}
+              </div>
+            </motion.div>
+          </section>
         )}
 
         {/* SHOP THE LOOK */}
@@ -1125,40 +1125,44 @@ const [categories, setCategories] = useState<Category[]>([]);
             <div className="grid items-stretch gap-6 lg:grid-cols-[0.9fr_1.1fr]">
               <motion.div {...view} onClick={() => setHot(null)} className="relative mx-auto w-full max-w-[520px] self-start overflow-hidden rounded-[2rem] bg-lilac/40">
                 <img src="/banners/look.jpg" alt="Styled look" loading="lazy" className="block h-auto w-full" />
-                {lookDisplayProducts.map((l, i) => { const p = l.product; const on = hot === i; return (
-                  <div key={p.id} className="absolute" style={{ left: l.x, top: l.y }}>
-                    <button onClick={(e) => { e.stopPropagation(); setHot(on ? null : i); }} aria-label={`Show ${p.name}`} aria-expanded={on} className="relative flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-rose shadow-lg">
-                      <motion.span animate={{ scale: [1, 1.9], opacity: [0.6, 0] }} transition={{ duration: 1.8, repeat: Infinity }} className="absolute inset-0 rounded-full bg-white" />
-                      <Plus size={16} className={`relative transition-transform ${on ? "rotate-45" : ""}`} />
-                    </button>
-                    <AnimatePresence>
-                      {on && (
-                        <div className="absolute left-1/2 top-6 z-10 -translate-x-1/2" onClick={(e) => e.stopPropagation()}>
-                          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} className="w-44 rounded-2xl bg-white p-3 shadow-xl">
-                            <p className="text-xs font-semibold text-ink">{p.name}</p><p className="text-sm font-bold text-rose">{inr(p.price)}</p>
-                            <Link to={`/products/${p.id}`} className="text-[11px] font-bold text-deep underline underline-offset-2">View product</Link>
-                          </motion.div>
-                        </div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                ); })}
+                {lookDisplayProducts.map((l, i) => {
+                  const p = l.product; const on = hot === i; return (
+                    <div key={p.id} className="absolute" style={{ left: l.x, top: l.y }}>
+                      <button onClick={(e) => { e.stopPropagation(); setHot(on ? null : i); }} aria-label={`Show ${p.name}`} aria-expanded={on} className="relative flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-rose shadow-lg">
+                        <motion.span animate={{ scale: [1, 1.9], opacity: [0.6, 0] }} transition={{ duration: 1.8, repeat: Infinity }} className="absolute inset-0 rounded-full bg-white" />
+                        <Plus size={16} className={`relative transition-transform ${on ? "rotate-45" : ""}`} />
+                      </button>
+                      <AnimatePresence>
+                        {on && (
+                          <div className="absolute left-1/2 top-6 z-10 -translate-x-1/2" onClick={(e) => e.stopPropagation()}>
+                            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} className="w-44 rounded-2xl bg-white p-3 shadow-xl">
+                              <p className="text-xs font-semibold text-ink">{p.name}</p><p className="text-sm font-bold text-rose">{inr(p.price)}</p>
+                              <Link to={`/products/${p.id}`} className="text-[11px] font-bold text-deep underline underline-offset-2">View product</Link>
+                            </motion.div>
+                          </div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
               </motion.div>
               <motion.div {...view} className="flex flex-col rounded-[2rem] bg-white p-6 shadow-[0_1px_3px_rgba(31,37,89,0.08)] sm:p-8">
                 <h3 className="text-2xl font-semibold text-deep">The pieces</h3>
                 <div className="mt-5 space-y-3">
-                  {lookDisplayProducts.map((l, i) => { const p = l.product; return (
-                    <div key={p.id} onMouseEnter={() => setHot(i)} onMouseLeave={() => setHot(null)} className={`flex items-center gap-3 rounded-2xl border p-3 transition ${hot === i ? "border-rose bg-blush/30" : "border-transparent bg-cream"}`}>
-                      <Link to={`/products/${p.id}`} className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-beige">
-                        <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover" />
-                      </Link>
-                      <div className="min-w-0 flex-1">
-                        <Link to={`/products/${p.id}`} className="line-clamp-1 text-sm font-semibold text-ink hover:text-rose">{p.name}</Link>
-                        <p className="text-sm font-bold text-deep">{inr(p.price)}</p>
+                  {lookDisplayProducts.map((l, i) => {
+                    const p = l.product; return (
+                      <div key={p.id} onMouseEnter={() => setHot(i)} onMouseLeave={() => setHot(null)} className={`flex items-center gap-3 rounded-2xl border p-3 transition ${hot === i ? "border-rose bg-blush/30" : "border-transparent bg-cream"}`}>
+                        <Link to={`/products/${p.id}`} className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-beige">
+                          <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover" />
+                        </Link>
+                        <div className="min-w-0 flex-1">
+                          <Link to={`/products/${p.id}`} className="line-clamp-1 text-sm font-semibold text-ink hover:text-rose">{p.name}</Link>
+                          <p className="text-sm font-bold text-deep">{inr(p.price)}</p>
+                        </div>
+                        <button onClick={() => add(p)} aria-label={`Add ${p.name} to bag`} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-deep text-white transition hover:bg-rose"><Plus size={15} /></button>
                       </div>
-                      <button onClick={() => add(p)} aria-label={`Add ${p.name} to bag`} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-deep text-white transition hover:bg-rose"><Plus size={15} /></button>
-                    </div>
-                  ); })}
+                    );
+                  })}
                 </div>
                 <div className="mt-auto pt-6">
                   <div className="flex items-center justify-between border-t border-beige pt-4"><span className="text-sm text-ink/60">Total</span><span className="text-xl font-bold text-deep">{inr(lookDisplayProducts.reduce((t, l) => t + l.product.price, 0))}</span></div>
@@ -1185,11 +1189,10 @@ const [categories, setCategories] = useState<Category[]>([]);
               <motion.div key={b.a} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.6, ease }}>
                 <Link
                   to={b.to}
-                  className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(214,69,138,0.18)] ${
-                    b.dark
+                  className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(214,69,138,0.18)] ${b.dark
                       ? "border-deep bg-deep text-white"
                       : "border-deep/10 bg-white text-ink shadow-[0_1px_3px_rgba(31,37,89,0.08)]"
-                  }`}
+                    }`}
                 >
                   {!b.dark && <div aria-hidden className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full ${b.accent} transition-transform duration-500 group-hover:scale-125`} />}
                   {b.dark && <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-rose/25 transition-transform duration-500 group-hover:scale-125" />}
@@ -1218,34 +1221,34 @@ const [categories, setCategories] = useState<Category[]>([]);
 
         {/* SALE (parallax + coupon) */}
         {couponIsActive && (
-        <section ref={sale} className="mx-auto max-w-[1400px] px-4 py-20 sm:px-8">
-          <motion.div {...view} className="relative overflow-hidden rounded-[2rem] bg-deep">
-            <motion.img src={img("photo-1445205170230-053b83016050", 1600)} alt="" aria-hidden style={{ y: saleY }} className="absolute inset-x-0 -top-[15%] h-[130%] w-full object-cover opacity-40" />
-            <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/80 to-transparent" />
-            <div className="relative px-7 py-16 sm:px-14 sm:py-24">
-              <p className="font-script text-5xl text-blush">{cmsCoupon?.eyebrow || cmsCoupon?.title || "Fresh season edit"}</p>
-              <h2 className="mt-2 max-w-xl text-4xl font-semibold leading-[1.05] text-white sm:text-6xl">{cmsCoupon?.heading || "Style up. Take ₹300 off."}</h2>
-              <p className="mt-4 max-w-md text-sm text-white/75">{cmsCoupon?.description || `${couponMinimumText} Free exchanges on every order.`}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <button onClick={() => { navigator.clipboard?.writeText(cmsCoupon?.code || "ZOVEN300"); setCopied(true); setTimeout(() => setCopied(false), 2000); }} className="rounded-full border border-dashed border-blush px-5 py-3 text-sm font-bold text-white hover:bg-white/10">
-                  {cmsCoupon?.code || "ZOVEN300"} <span className="ml-2 text-xs text-blush">{copied ? "Copied" : "Copy code"}</span>
-                </button>
-                <Link to="/products?sort=new" className="rounded-full bg-rose px-7 py-3 text-sm font-bold text-white hover:bg-white hover:text-deep">Shop new arrivals</Link>
+          <section ref={sale} className="mx-auto max-w-[1400px] px-4 py-20 sm:px-8">
+            <motion.div {...view} className="relative overflow-hidden rounded-[2rem] bg-deep">
+              <motion.img src={img("photo-1445205170230-053b83016050", 1600)} alt="" aria-hidden style={{ y: saleY }} className="absolute inset-x-0 -top-[15%] h-[130%] w-full object-cover opacity-40" />
+              <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/80 to-transparent" />
+              <div className="relative px-7 py-16 sm:px-14 sm:py-24">
+                <p className="font-script text-5xl text-blush">{cmsCoupon?.eyebrow || cmsCoupon?.title || "Fresh season edit"}</p>
+                <h2 className="mt-2 max-w-xl text-4xl font-semibold leading-[1.05] text-white sm:text-6xl">{cmsCoupon?.heading || "Style up. Take ₹300 off."}</h2>
+                <p className="mt-4 max-w-md text-sm text-white/75">{cmsCoupon?.description || `${couponMinimumText} Free exchanges on every order.`}</p>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <button onClick={() => { navigator.clipboard?.writeText(cmsCoupon?.code || "ZOVEN300"); setCopied(true); setTimeout(() => setCopied(false), 2000); }} className="rounded-full border border-dashed border-blush px-5 py-3 text-sm font-bold text-white hover:bg-white/10">
+                    {cmsCoupon?.code || "ZOVEN300"} <span className="ml-2 text-xs text-blush">{copied ? "Copied" : "Copy code"}</span>
+                  </button>
+                  <Link to="/products?sort=new" className="rounded-full bg-rose px-7 py-3 text-sm font-bold text-white hover:bg-white hover:text-deep">Shop new arrivals</Link>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        </section>
+            </motion.div>
+          </section>
         )}
 
         {/* LOOKBOOK (drag) */}
         {styledByYouIsActive && (
-        <section className="pb-16 pt-6">
-          <motion.div {...view} className="mx-auto mb-8 flex max-w-[1400px] items-end justify-between px-4 sm:px-8">
-            <div><p className="font-script text-5xl text-rose">Styled by you</p><h2 className="text-4xl font-semibold text-deep sm:text-5xl">The lookbook</h2></div>
-            <p className="hidden text-sm text-ink/55 sm:block">Drag to explore</p>
-          </motion.div>
-          <Lookbook items={styledProducts} />
-        </section>
+          <section className="pb-16 pt-6">
+            <motion.div {...view} className="mx-auto mb-8 flex max-w-[1400px] items-end justify-between px-4 sm:px-8">
+              <div><p className="font-script text-5xl text-rose">Styled by you</p><h2 className="text-4xl font-semibold text-deep sm:text-5xl">The lookbook</h2></div>
+              <p className="hidden text-sm text-ink/55 sm:block">Drag to explore</p>
+            </motion.div>
+            <Lookbook items={styledProducts} />
+          </section>
         )}
 
         {/* REVIEWS */}

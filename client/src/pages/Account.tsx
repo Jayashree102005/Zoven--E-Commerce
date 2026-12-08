@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.onrender.com/api";
 
 type Customer = {
   id: string;
@@ -164,32 +164,29 @@ const OrderStatusTracker = ({ status }: { status: string }) => {
             >
               {index !== steps.length - 1 && (
                 <div
-                  className={`absolute left-1/2 top-3 h-1 w-full ${
-                    currentIndex > index
+                  className={`absolute left-1/2 top-3 h-1 w-full ${currentIndex > index
                       ? "bg-green-500"
                       : "bg-gray-200"
-                  }`}
+                    }`}
                 />
               )}
 
               <div
-                className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
-                  completed
+                className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${completed
                     ? "bg-green-500 text-white"
                     : "bg-gray-200 text-gray-500"
-                }`}
+                  }`}
               >
                 {completed ? "✓" : index + 1}
               </div>
 
               <p
-                className={`mt-3 text-center text-[9px] font-bold sm:text-xs ${
-                  active
+                className={`mt-3 text-center text-[9px] font-bold sm:text-xs ${active
                     ? "text-green-700"
                     : completed
                       ? "text-deep"
                       : "text-ink/40"
-                }`}
+                  }`}
               >
                 {step.charAt(0) + step.slice(1).toLowerCase()}
               </p>
@@ -539,19 +536,19 @@ const Account = () => {
     setAddressForm(
       address
         ? {
-            fullName: address.fullName,
-            email: address.email,
-            phone: address.phone,
-            address: address.address,
-            city: address.city,
-            state: address.state,
-            pincode: address.pincode,
-          }
+          fullName: address.fullName,
+          email: address.email,
+          phone: address.phone,
+          address: address.address,
+          city: address.city,
+          state: address.state,
+          pincode: address.pincode,
+        }
         : {
-            ...emptyAddress,
-            fullName: customer?.name || "",
-            email: customer?.email || "",
-          }
+          ...emptyAddress,
+          fullName: customer?.name || "",
+          email: customer?.email || "",
+        }
     );
 
     setEditingAddressId(address?.id || null);
@@ -731,11 +728,11 @@ const Account = () => {
     label: string;
     icon: typeof UserRound;
   }[] = [
-    { id: "overview", label: "Overview", icon: UserRound },
-    { id: "orders", label: "My Orders", icon: Package },
-    { id: "profile", label: "My Profile", icon: UserRound },
-    { id: "address", label: "Delivery Address", icon: MapPin },
-  ];
+      { id: "overview", label: "Overview", icon: UserRound },
+      { id: "orders", label: "My Orders", icon: Package },
+      { id: "profile", label: "My Profile", icon: UserRound },
+      { id: "address", label: "Delivery Address", icon: MapPin },
+    ];
 
   if (loading) {
     return (
@@ -797,11 +794,10 @@ const Account = () => {
                   <button
                     key={item.id}
                     onClick={() => setActiveTab(item.id)}
-                    className={`flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-left text-sm font-semibold transition ${
-                      selected
+                    className={`flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-left text-sm font-semibold transition ${selected
                         ? "bg-blush/45 text-deep"
                         : "text-ink/65 hover:bg-beige hover:text-deep"
-                    }`}
+                      }`}
                   >
                     <span className="flex items-center gap-3">
                       <Icon
@@ -1041,11 +1037,10 @@ const Account = () => {
                             </span>
 
                             <span
-                              className={`rounded-full px-3 py-1.5 text-[10px] font-bold ${
-                                order.paymentStatus?.toUpperCase() === "PAID"
+                              className={`rounded-full px-3 py-1.5 text-[10px] font-bold ${order.paymentStatus?.toUpperCase() === "PAID"
                                   ? "bg-green-100 text-green-800"
                                   : "bg-amber-100 text-amber-800"
-                              }`}
+                                }`}
                             >
                               Payment: {order.paymentStatus}
                             </span>
@@ -1101,46 +1096,46 @@ const Account = () => {
                                   {/* GIVE REVIEW - ONLY DELIVERED ORDERS */}
                                   {order.status?.toUpperCase() ===
                                     "DELIVERED" && (
-                                    <div className="mt-3">
-                                      {reviewLoading &&
-                                      reviewStates[item.productId] ===
-                                        undefined ? (
-                                        <p className="text-xs text-ink/50">
-                                          Checking review...
-                                        </p>
-                                      ) : (
-                                        <button
-                                          onClick={() =>
-                                            handleOpenReview(item)
-                                          }
-                                          className="inline-flex items-center gap-2 rounded-full bg-blush/50 px-4 py-2 text-xs font-bold text-deep transition hover:bg-rose hover:text-white"
-                                        >
-                                          <Star
-                                            size={14}
-                                            className={
-                                              reviewStates[item.productId]
-                                                ? "fill-current"
-                                                : ""
+                                      <div className="mt-3">
+                                        {reviewLoading &&
+                                          reviewStates[item.productId] ===
+                                          undefined ? (
+                                          <p className="text-xs text-ink/50">
+                                            Checking review...
+                                          </p>
+                                        ) : (
+                                          <button
+                                            onClick={() =>
+                                              handleOpenReview(item)
                                             }
-                                          />
-                                          {reviewStates[item.productId]
-                                            ? "Edit Review"
-                                            : "Give Review"}
-                                        </button>
-                                      )}
+                                            className="inline-flex items-center gap-2 rounded-full bg-blush/50 px-4 py-2 text-xs font-bold text-deep transition hover:bg-rose hover:text-white"
+                                          >
+                                            <Star
+                                              size={14}
+                                              className={
+                                                reviewStates[item.productId]
+                                                  ? "fill-current"
+                                                  : ""
+                                              }
+                                            />
+                                            {reviewStates[item.productId]
+                                              ? "Edit Review"
+                                              : "Give Review"}
+                                          </button>
+                                        )}
 
-                                      {reviewStates[item.productId] && (
-                                        <p className="mt-2 text-xs font-medium text-green-700">
-                                          ✓ Reviewed ·{" "}
-                                          {
-                                            reviewStates[item.productId]
-                                              ?.rating
-                                          }
-                                          /5 stars
-                                        </p>
-                                      )}
-                                    </div>
-                                  )}
+                                        {reviewStates[item.productId] && (
+                                          <p className="mt-2 text-xs font-medium text-green-700">
+                                            ✓ Reviewed ·{" "}
+                                            {
+                                              reviewStates[item.productId]
+                                                ?.rating
+                                            }
+                                            /5 stars
+                                          </p>
+                                        )}
+                                      </div>
+                                    )}
                                 </div>
                               </div>
                             ))}
@@ -1443,11 +1438,10 @@ const Account = () => {
                     {savedAddresses.map((address) => (
                       <div
                         key={address.id}
-                        className={`rounded-2xl border p-5 sm:p-6 ${
-                          address.isDefault
+                        className={`rounded-2xl border p-5 sm:p-6 ${address.isDefault
                             ? "border-rose/40 bg-blush/20"
                             : "border-deep/10 bg-cream"
-                        }`}
+                          }`}
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div className="flex flex-wrap items-center gap-2">

@@ -4,7 +4,7 @@ import { Link, Outlet } from "react-router-dom";
 import Navbar from "./Navbar";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.onrender.com/api";
 
 const shopLinks = [
   { to: "/", label: "Home" },
