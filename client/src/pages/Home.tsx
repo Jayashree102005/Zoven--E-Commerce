@@ -1297,14 +1297,16 @@ const Home = () => {
                       <Link to="/size-guide" className="mt-2 inline-block text-xs font-semibold text-deep underline underline-offset-4">Size guide</Link>
                     </>
                   )}
-                  <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <div className="flex items-center rounded-full border border-deep/20">
+                  <div className="mt-6 space-y-4">
+                    <div className="inline-flex items-center rounded-full border border-deep/20">
                       <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="flex h-10 w-10 items-center justify-center"><Minus size={15} /></button>
                       <span className="w-6 text-center text-sm font-bold">{qty}</span>
                       <button onClick={() => setQty((q) => q + 1)} aria-label="Increase quantity" className="flex h-10 w-10 items-center justify-center"><Plus size={15} /></button>
                     </div>
-                    <button onClick={() => { add(quick, qty, size); setQuick(null); }} className="flex flex-1 items-center justify-center gap-2 rounded-full bg-rose py-3 text-sm font-bold text-white hover:bg-deep"><ShoppingBag size={16} /> Add to bag</button>
-                    <button onClick={() => { setQuick(null); buyNow(quick, qty, size); }} className="flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-deep bg-white py-3 text-sm font-bold text-deep hover:bg-deep hover:text-white"><Zap size={16} /> Buy now</button>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <button onClick={() => { add(quick, qty, size); setQuick(null); }} className="flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-rose px-4 py-3 text-sm font-bold text-white transition hover:bg-deep"><ShoppingBag size={16} /> Add to bag</button>
+                      <button onClick={() => { setQuick(null); buyNow(quick, qty, size); }} className="flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-deep bg-white px-4 py-3 text-sm font-bold text-deep transition hover:bg-deep hover:text-white"><Zap size={16} /> Buy now</button>
+                    </div>
                   </div>
                 </div>
               </motion.div>
