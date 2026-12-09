@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import ZovenLoader from "../components/common/ZovenLoader";
 import {
   ArrowRight,
   Heart,
@@ -245,10 +246,7 @@ const Wishlist = () => {
       {/* Wishlist Products */}
       <main className="mx-auto max-w-7xl px-5 py-10 sm:py-14">
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="h-10 w-10 animate-spin rounded-full border-4 border-lilac border-t-rose" />
-            <p className="mt-4 text-sm text-ink/60">Loading your wishlist...</p>
-          </div>
+          <ZovenLoader fullScreen={false} label="Loading your wishlist..." />
         ) : wishlistProducts.length === 0 ? (
           <div className="mx-auto flex max-w-xl flex-col items-center py-16 text-center sm:py-24">
             <div className="flex h-24 w-24 items-center justify-center rounded-full bg-blush/50 text-rose">

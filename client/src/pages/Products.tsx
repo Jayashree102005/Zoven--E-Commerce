@@ -2,6 +2,7 @@
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 import type { SyntheticEvent } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
+import ZovenLoader from "../components/common/ZovenLoader";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import {
   ArrowRight, ArrowUp, ArrowUpDown, Check, ChevronLeft, ChevronRight, Eye, Heart, Minus, Plus,
@@ -302,9 +303,10 @@ const ProductCard = forwardRef<HTMLElement, CardProps>(
             alt={p.name}
             loading="lazy"
             onError={fallback}
-            className="h-full w-full object-contain p-2 sm:p-3"
+            className="h-full w-full object-contain p-2 transition-transform duration-700 ease-out group-hover:scale-105 sm:p-3"
           />
         </Link>
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/15 via-transparent to-white/15 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
         {(p.badge || p.isNew) && (
           <span
@@ -326,14 +328,16 @@ const ProductCard = forwardRef<HTMLElement, CardProps>(
         )}
 
         <motion.button
-          whileTap={{ scale: 0.8 }}
+          whileHover={{ scale: 1.12 }}
+          whileTap={{ scale: 0.85 }}
+          transition={{ type: "spring", stiffness: 380, damping: 20 }}
           onClick={onLike}
           aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={liked}
-          className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow ${liked ? "text-rose" : "text-deep"
+          className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow transition-colors duration-300 ${liked ? "text-rose" : "text-deep hover:text-rose"
             }`}
         >
-          <Heart size={16} fill={liked ? "currentColor" : "none"} />
+          <Heart size={16} fill={liked ? "currentColor" : "none"} className="transition-transform duration-300" />
         </motion.button>
 
         <button
@@ -479,8 +483,8 @@ const Rail = ({
             }
             aria-label={d < 0 ? "Scroll left" : "Scroll right"}
             className={`flex h-9 w-9 items-center justify-center rounded-full border transition ${dark
-                ? "border-white/30 hover:bg-rose hover:border-rose"
-                : "border-deep/30 text-deep hover:bg-deep hover:text-white"
+              ? "border-white/30 hover:bg-rose hover:border-rose"
+              : "border-deep/30 text-deep hover:bg-deep hover:text-white"
               }`}
           >
             {d < 0 ? <ChevronLeft size={17} /> : <ChevronRight size={17} />}
@@ -1165,8 +1169,8 @@ const Products = () => {
                 })
               }
               className={`flex w-full items-center justify-between text-left text-sm transition ${category === item
-                  ? "font-semibold text-rose"
-                  : "text-ink/65 hover:text-rose"
+                ? "font-semibold text-rose"
+                : "text-ink/65 hover:text-rose"
                 }`}
             >
               <span className="flex items-center gap-2">
@@ -1198,8 +1202,8 @@ const Products = () => {
                 onClick={() => update({ for: f })}
                 aria-pressed={on}
                 className={`rounded-full px-4 py-2 text-xs font-bold transition ${on
-                    ? "bg-rose text-white"
-                    : "bg-beige text-ink hover:bg-blush"
+                  ? "bg-rose text-white"
+                  : "bg-beige text-ink hover:bg-blush"
                   }`}
               >
                 {f}
@@ -1285,8 +1289,8 @@ const Products = () => {
                 update({ rating: r ? String(r) : null })
               }
               className={`flex w-full items-center gap-2.5 text-sm ${minRating === r
-                  ? "font-semibold text-rose"
-                  : "text-ink/65"
+                ? "font-semibold text-rose"
+                : "text-ink/65"
                 }`}
             >
               {radio(minRating === r)}
@@ -1316,8 +1320,8 @@ const Products = () => {
                 update({ discount: d ? String(d) : null })
               }
               className={`flex w-full items-center gap-2.5 text-sm ${minDiscount === d
-                  ? "font-semibold text-rose"
-                  : "text-ink/65"
+                ? "font-semibold text-rose"
+                : "text-ink/65"
                 }`}
             >
               {radio(minDiscount === d)}
@@ -1689,11 +1693,7 @@ const Products = () => {
 
             <div>
               {loadingProducts ? (
-                <div className="flex min-h-[400px] items-center justify-center rounded-[2rem] bg-white">
-                  <p className="text-sm font-semibold text-deep">
-                    Loading your collection...
-                  </p>
-                </div>
+                <ZovenLoader fullScreen={false} label="Loading your collection..." />
               ) : productError ? (
                 <div className="flex min-h-[400px] flex-col items-center justify-center rounded-[2rem] bg-white px-6 text-center">
                   <p className="text-sm font-semibold text-red-600">
@@ -2050,8 +2050,8 @@ const Products = () => {
                             onClick={() => setSize(sz)}
                             aria-pressed={size === sz}
                             className={`h-10 min-w-10 rounded-full px-3 text-xs font-bold transition ${size === sz
-                                ? "bg-rose text-white"
-                                : "bg-beige hover:bg-blush"
+                              ? "bg-rose text-white"
+                              : "bg-beige hover:bg-blush"
                               }`}
                           >
                             {sz}
@@ -2163,10 +2163,10 @@ const Products = () => {
                   <Link
                     to={`/products/${quick.id}`}
                     onClick={() => setQuick(null)}
-                    className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-deep"
+                    className="group/btn mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-deep transition-colors duration-300 hover:text-rose"
                   >
                     View product details
-                    <ArrowRight size={15} />
+                    <ArrowRight size={15} className="transition-transform duration-300 group-hover/btn:translate-x-1" />
                   </Link>
                 </div>
               </motion.div>

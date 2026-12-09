@@ -8,6 +8,7 @@ import {
   ShieldCheck, ShoppingBag, Star, Truck, X, Zap,
 } from "lucide-react";
 import type { Product } from "./Products";
+import ZovenLoader from "../components/common/ZovenLoader";
 import ProductReviews from "./ProductReviews";
 
 /* ---------------- TYPES + STORAGE ---------------- */
@@ -800,13 +801,7 @@ const ProductDetails = () => {
   /* ---------------- LOADING ---------------- */
 
   if (loadingProducts) {
-    return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-cream">
-        <p className="text-sm font-semibold text-deep">
-          Loading product details...
-        </p>
-      </div>
-    );
+    return <ZovenLoader label="Loading product details..." />;
   }
 
   /* ---------------- API ERROR ---------------- */

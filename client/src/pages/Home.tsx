@@ -6,6 +6,7 @@ import {
 } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Eye, Headphones, Heart, Minus, Plus, RefreshCw, ShieldCheck, ShoppingBag, Star, Truck, X, Zap } from "lucide-react";
 import type { Product } from "./Products";
+import ZovenLoader from "../components/common/ZovenLoader";
 /* Theme classes (bg-deep, bg-rose, bg-lilac, bg-blush, bg-sage, bg-beige, bg-cream, text-ink, font-script)
    come from the @theme block in index.css. */
 
@@ -149,11 +150,12 @@ const Card = ({ p, liked, onLike, onAdd, onBuy, onQuick }: { p: Product; liked: 
   <div className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_3px_rgba(31,37,89,0.08)] transition-shadow hover:shadow-[0_18px_40px_rgba(214,69,138,0.18)]">
     <div className="relative aspect-[4/5] overflow-hidden bg-beige">
       <Link to={`/products/${p.id}`} aria-label={p.name}>
-        <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+        <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
       </Link>
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep/20 via-transparent to-white/15 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       {(p.badge || p.isNew) && <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold text-white ${p.badge ? "bg-rose" : "bg-deep"}`}>{p.badge ?? "New"}</span>}
-      <motion.button whileTap={{ scale: 0.8 }} onClick={onLike} aria-label={liked ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={liked} className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow ${liked ? "text-rose" : "text-deep"}`}>
-        <Heart size={17} fill={liked ? "currentColor" : "none"} />
+      <motion.button whileHover={{ scale: 1.12 }} whileTap={{ scale: 0.85 }} transition={{ type: "spring", stiffness: 380, damping: 20 }} onClick={onLike} aria-label={liked ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={liked} className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow transition-colors duration-300 ${liked ? "text-rose" : "text-deep hover:text-rose"}`}>
+        <Heart size={17} fill={liked ? "currentColor" : "none"} className="transition-transform duration-300" />
       </motion.button>
       <button onClick={onQuick} aria-label={`Quick view ${p.name}`} className="absolute inset-x-3 bottom-3 flex items-center justify-center gap-2 rounded-full bg-white/95 py-2.5 text-xs font-bold text-deep transition duration-300 hover:bg-deep hover:text-white lg:translate-y-14 lg:group-hover:translate-y-0 lg:focus-visible:translate-y-0">
         <Eye size={14} /> Quick view
@@ -291,6 +293,7 @@ const Home = () => {
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
+  const [cmsLoading, setCmsLoading] = useState(true);
   const [productsError, setProductsError] = useState("");
 
   const [wish, setWish] = useState<number[]>(() => { try { return JSON.parse(localStorage.getItem("wishlist") || "[]"); } catch { return []; } });
@@ -317,6 +320,8 @@ const Home = () => {
       } catch (error) {
         // Keep the existing homepage defaults if CMS content is unavailable.
         console.error("Homepage CMS loading error:", error);
+      } finally {
+        setCmsLoading(false);
       }
     };
 
@@ -680,15 +685,8 @@ const Home = () => {
 
   const view = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.7, ease } };
 
-  if (productsLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-cream">
-        <div className="text-center">
-          <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-blush border-t-rose" />
-          <p className="mt-4 font-semibold text-deep">Loading Zoven collection...</p>
-        </div>
-      </div>
-    );
+  if (productsLoading || cmsLoading) {
+    return <ZovenLoader label="Curating your style..." />;
   }
 
   if (productsError || catalogProducts.length === 0) {
@@ -716,7 +714,6 @@ const Home = () => {
     <MotionConfig reducedMotion="user">
       <div className="overflow-x-clip bg-cream text-ink">
         <motion.div style={{ scaleX: bar }} className="fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-rose" />
-
 
         {/* HERO */}
         <section
@@ -991,11 +988,11 @@ const Home = () => {
                       draggable={false}
                       className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-deep/90 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/15 to-transparent transition-colors duration-500 group-hover:from-deep/95 group-hover:via-deep/30" />
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
-                      <div>
+                      <div className="transition-transform duration-300 ease-out group-hover:-translate-y-1.5">
                         <h3 className="text-2xl font-semibold">{c.name}</h3>
-                        <p className="text-sm text-white/70">
+                        <p className="text-sm text-white/75 transition-colors duration-300 group-hover:text-white">
                           {c.itemCount} {c.itemCount === 1 ? "style" : "styles"}
                         </p>
                       </div>
@@ -1049,8 +1046,8 @@ const Home = () => {
                   </div>
                 </div>
 
-                <Link to={`/products?for=${editFor}`} className="flex items-center gap-2 text-sm font-bold text-deep transition-all hover:gap-4 hover:text-rose">
-                  Shop all <ArrowRight size={16} />
+                <Link to={`/products?for=${editFor}`} className="group/btn flex items-center gap-2 text-sm font-bold text-deep transition-colors duration-300 hover:text-rose">
+                  Shop all <ArrowRight size={16} className="transition-transform duration-300 group-hover/btn:translate-x-1" />
                 </Link>
               </motion.div>
               <div className={`mb-8 flex gap-2 overflow-x-auto ${hide}`} role="tablist" aria-label="Filter products">
@@ -1190,8 +1187,8 @@ const Home = () => {
                 <Link
                   to={b.to}
                   className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(214,69,138,0.18)] ${b.dark
-                      ? "border-deep bg-deep text-white"
-                      : "border-deep/10 bg-white text-ink shadow-[0_1px_3px_rgba(31,37,89,0.08)]"
+                    ? "border-deep bg-deep text-white"
+                    : "border-deep/10 bg-white text-ink shadow-[0_1px_3px_rgba(31,37,89,0.08)]"
                     }`}
                 >
                   {!b.dark && <div aria-hidden className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full ${b.accent} transition-transform duration-500 group-hover:scale-125`} />}

@@ -16,6 +16,7 @@ import AdminPayments, {
   type AdminPayment,
 } from "../../components/admin/AdminPayments";
 import AdminSettings from "../../components/admin/AdminSettings";
+import ZovenLoader from "../../components/common/ZovenLoader";
 import {
   LayoutDashboard, Package, ShoppingCart, Users, Layers,
   TrendingUp, Image, Star, CreditCard, Boxes,
@@ -1413,16 +1414,7 @@ const AdminDashboard = () => {
     }).format(amount);
 
   if (checkingAuth) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-cream">
-        <div className="text-center">
-          <RefreshCw className="mx-auto animate-spin text-rose" size={32} />
-          <p className="mt-4 text-sm font-medium text-deep">
-            Verifying administrator...
-          </p>
-        </div>
-      </div>
-    );
+    return <ZovenLoader label="Verifying administrator..." />;
   }
 
   if (!admin) return null;

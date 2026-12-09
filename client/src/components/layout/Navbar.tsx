@@ -486,9 +486,10 @@ const Navbar = () => {
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-5 px-4 lg:gap-9">
           <NavLink
             to="/products"
-            className="py-4 text-xs font-bold uppercase tracking-wider text-[#E04A89] hover:text-[#B49CE8]"
+            className="group relative py-4 text-xs font-bold uppercase tracking-wider text-[#E04A89] transition-colors duration-300 hover:text-[#B49CE8]"
           >
             Shop All
+            <span className="pointer-events-none absolute bottom-2.5 left-0 h-[2px] w-full origin-left scale-x-0 rounded-full bg-[#E04A89] transition-transform duration-300 ease-out group-hover:scale-x-100" />
           </NavLink>
 
           {categories.map((category) => (
@@ -501,7 +502,7 @@ const Navbar = () => {
                 )
               }
               aria-expanded={activeCategory === category.name}
-              className={`flex items-center gap-1 py-4 text-xs font-semibold uppercase tracking-wider transition ${
+              className={`group relative flex items-center gap-1 py-4 text-xs font-semibold uppercase tracking-wider transition-colors duration-300 ${
                 activeCategory === category.name
                   ? "text-[#E04A89]"
                   : "text-[#625D73] hover:text-[#E04A89]"
@@ -511,8 +512,15 @@ const Navbar = () => {
 
               <ChevronDown
                 size={13}
-                className={`transition ${
+                className={`transition-transform duration-300 ${
                   activeCategory === category.name ? "rotate-180" : ""
+                }`}
+              />
+              <span
+                className={`pointer-events-none absolute bottom-2.5 left-0 h-[2px] w-full origin-left rounded-full bg-[#E04A89] transition-transform duration-300 ease-out ${
+                  activeCategory === category.name
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
                 }`}
               />
             </button>
@@ -520,9 +528,10 @@ const Navbar = () => {
 
           <NavLink
             to="/products?sort=newest"
-            className="py-4 text-xs font-bold uppercase tracking-wider text-[#B49CE8] hover:text-[#E04A89]"
+            className="group relative py-4 text-xs font-bold uppercase tracking-wider text-[#B49CE8] transition-colors duration-300 hover:text-[#E04A89]"
           >
             New Arrivals
+            <span className="pointer-events-none absolute bottom-2.5 left-0 h-[2px] w-full origin-left scale-x-0 rounded-full bg-[#E04A89] transition-transform duration-300 ease-out group-hover:scale-x-100" />
           </NavLink>
         </div>
 

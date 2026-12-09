@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import ZovenLoader from "../components/common/ZovenLoader";
 import {
   UserRound,
   Package,
@@ -735,11 +736,7 @@ const Account = () => {
     ];
 
   if (loading) {
-    return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-cream">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-lilac border-t-rose" />
-      </div>
-    );
+    return <ZovenLoader label="Loading your account..." />;
   }
 
   if (!customer) return null;

@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent, MouseEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import ZovenLoader from "../components/common/ZovenLoader";
 import {
   ArrowLeft,
   ArrowRight,
@@ -605,16 +606,7 @@ const Checkout = () => {
     "w-full rounded-xl border border-deep/15 bg-cream px-4 py-3.5 text-sm text-ink outline-none transition placeholder:text-ink/35 focus:border-rose focus:ring-2 focus:ring-blush/60";
 
   if (loading) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-cream">
-        <div className="flex flex-col items-center gap-3">
-          <div className="h-9 w-9 animate-spin rounded-full border-4 border-lilac border-t-rose" />
-          <p className="text-sm font-medium text-deep">
-            Loading checkout...
-          </p>
-        </div>
-      </div>
-    );
+    return <ZovenLoader label="Loading checkout..." />;
   }
 
   // Successful payment confirmation
