@@ -36,7 +36,8 @@ function App() {
           <Route path="/account" element={<Account />} />
         </Route>
 
-        {/* Separate Admin Portal */}
+        {/* Admin Portal */}
+        <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
 
