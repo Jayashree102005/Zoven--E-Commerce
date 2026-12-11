@@ -25,7 +25,7 @@ type SettingsTab =
   | "security";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.enzonic.dev/api";
+  import.meta.env.VITE_API_URL || "https://zoven-ecommerce-19a84851.easyhost.fun/api";
 
 const defaultSettings = {
   storeName: "ZOVEN",
@@ -258,8 +258,8 @@ export default function AdminSettings() {
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition ${selected
-                      ? "bg-blush/30 font-semibold text-deep"
-                      : "text-ink/65 hover:bg-cream"
+                    ? "bg-blush/30 font-semibold text-deep"
+                    : "text-ink/65 hover:bg-cream"
                     }`}
                 >
                   <Icon

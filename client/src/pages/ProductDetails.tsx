@@ -37,7 +37,7 @@ type ReviewSummary = {
 };
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.enzonic.dev/api";
+  import.meta.env.VITE_API_URL || "https://zoven-ecommerce-19a84851.easyhost.fun/api";
 
 const load = <T,>(key: string, fallback: T): T => {
   try {
@@ -904,8 +904,8 @@ const ProductDetails = () => {
                       aria-label={`Show ${img.label}`}
                       aria-pressed={activeImage === index}
                       className={`h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 bg-beige transition sm:h-20 sm:w-20 ${activeImage === index
-                          ? "border-rose shadow-sm"
-                          : "border-transparent opacity-70 hover:opacity-100"
+                        ? "border-rose shadow-sm"
+                        : "border-transparent opacity-70 hover:opacity-100"
                         }`}
                     >
                       <img
@@ -1120,10 +1120,10 @@ const ProductDetails = () => {
                       }}
                       aria-pressed={size === selectedSize}
                       className={`min-w-[52px] rounded-full border px-4 py-2.5 text-xs font-bold transition ${size === selectedSize
-                          ? "border-rose bg-rose text-white"
-                          : sizeError
-                            ? "border-red-300 bg-white text-ink"
-                            : "border-deep/15 bg-white text-ink hover:border-rose"
+                        ? "border-rose bg-rose text-white"
+                        : sizeError
+                          ? "border-red-300 bg-white text-ink"
+                          : "border-deep/15 bg-white text-ink hover:border-rose"
                         }`}
                     >
                       {selectedSize}
@@ -1411,8 +1411,8 @@ const ProductDetails = () => {
                 aria-selected={activeTab === key}
                 onClick={() => setActiveTab(key)}
                 className={`relative pb-4 text-sm font-bold transition ${activeTab === key
-                    ? "text-rose"
-                    : "text-ink/45 hover:text-deep"
+                  ? "text-rose"
+                  : "text-ink/45 hover:text-deep"
                   }`}
               >
                 {label}
@@ -1761,8 +1761,8 @@ const ProductDetails = () => {
             animate={{ opacity: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, y: 20, x: "-50%" }}
             className={`fixed left-1/2 z-[120] flex items-center gap-2 rounded-full bg-deep px-6 py-3.5 text-sm font-medium text-white shadow-xl ${showSticky
-                ? "bottom-24 lg:bottom-6"
-                : "bottom-6"
+              ? "bottom-24 lg:bottom-6"
+              : "bottom-6"
               }`}
           >
             <Check size={17} className="text-blush" />

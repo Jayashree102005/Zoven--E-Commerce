@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.enzonic.dev/api";
+  import.meta.env.VITE_API_URL || "https://zoven-ecommerce-19a84851.easyhost.fun/api";
 
 type Customer = {
   id: string;
@@ -166,16 +166,16 @@ const OrderStatusTracker = ({ status }: { status: string }) => {
               {index !== steps.length - 1 && (
                 <div
                   className={`absolute left-1/2 top-3 h-1 w-full ${currentIndex > index
-                      ? "bg-green-500"
-                      : "bg-gray-200"
+                    ? "bg-green-500"
+                    : "bg-gray-200"
                     }`}
                 />
               )}
 
               <div
                 className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${completed
-                    ? "bg-green-500 text-white"
-                    : "bg-gray-200 text-gray-500"
+                  ? "bg-green-500 text-white"
+                  : "bg-gray-200 text-gray-500"
                   }`}
               >
                 {completed ? "✓" : index + 1}
@@ -183,10 +183,10 @@ const OrderStatusTracker = ({ status }: { status: string }) => {
 
               <p
                 className={`mt-3 text-center text-[9px] font-bold sm:text-xs ${active
-                    ? "text-green-700"
-                    : completed
-                      ? "text-deep"
-                      : "text-ink/40"
+                  ? "text-green-700"
+                  : completed
+                    ? "text-deep"
+                    : "text-ink/40"
                   }`}
               >
                 {step.charAt(0) + step.slice(1).toLowerCase()}
@@ -792,8 +792,8 @@ const Account = () => {
                     key={item.id}
                     onClick={() => setActiveTab(item.id)}
                     className={`flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-left text-sm font-semibold transition ${selected
-                        ? "bg-blush/45 text-deep"
-                        : "text-ink/65 hover:bg-beige hover:text-deep"
+                      ? "bg-blush/45 text-deep"
+                      : "text-ink/65 hover:bg-beige hover:text-deep"
                       }`}
                   >
                     <span className="flex items-center gap-3">
@@ -1035,8 +1035,8 @@ const Account = () => {
 
                             <span
                               className={`rounded-full px-3 py-1.5 text-[10px] font-bold ${order.paymentStatus?.toUpperCase() === "PAID"
-                                  ? "bg-green-100 text-green-800"
-                                  : "bg-amber-100 text-amber-800"
+                                ? "bg-green-100 text-green-800"
+                                : "bg-amber-100 text-amber-800"
                                 }`}
                             >
                               Payment: {order.paymentStatus}
@@ -1436,8 +1436,8 @@ const Account = () => {
                       <div
                         key={address.id}
                         className={`rounded-2xl border p-5 sm:p-6 ${address.isDefault
-                            ? "border-rose/40 bg-blush/20"
-                            : "border-deep/10 bg-cream"
+                          ? "border-rose/40 bg-blush/20"
+                          : "border-deep/10 bg-cream"
                           }`}
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">

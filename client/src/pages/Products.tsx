@@ -61,7 +61,7 @@ const MAX_PRICE = 20000;
 const PAGE = 12;
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.enzonic.dev/api";
+  import.meta.env.VITE_API_URL || "https://zoven-ecommerce-19a84851.easyhost.fun/api";
 
 const hide = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 const heading = { fontFamily: "'Playfair Display', serif" };

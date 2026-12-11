@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "https://zoven-e-commerce.enzonic.dev/api";
+  import.meta.env.VITE_API_URL || "https://zoven-ecommerce-19a84851.easyhost.fun/api";
 
 type CartProduct = {
   id: string;
@@ -887,9 +887,9 @@ const Checkout = () => {
                         }
                       }}
                       className={`cursor-pointer rounded-2xl border-2 p-5 text-left transition ${selectedAddressId === saved.id &&
-                          addressChoice === "saved"
-                          ? "border-rose bg-blush/20"
-                          : "border-deep/10 hover:border-lilac"
+                        addressChoice === "saved"
+                        ? "border-rose bg-blush/20"
+                        : "border-deep/10 hover:border-lilac"
                         }`}
                     >
                       <div className="flex items-start justify-between gap-3">
@@ -949,8 +949,8 @@ const Checkout = () => {
                 onClick={handleAddNewAddress}
                 disabled={isSubmitting}
                 className={`mb-5 flex w-full items-center gap-3 rounded-2xl border-2 p-4 text-left transition ${addressChoice === "new"
-                    ? "border-rose bg-blush/20"
-                    : "border-dashed border-lilac hover:bg-beige/60"
+                  ? "border-rose bg-blush/20"
+                  : "border-dashed border-lilac hover:bg-beige/60"
                   }`}
               >
                 <PlusCircle size={21} className="text-rose" />
@@ -1067,8 +1067,8 @@ const Checkout = () => {
                   onClick={() => setPaymentMethod("CARD")}
                   disabled={isSubmitting}
                   className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition ${paymentMethod === "CARD"
-                      ? "border-rose bg-blush/25"
-                      : "border-deep/10 bg-cream hover:border-rose/50"
+                    ? "border-rose bg-blush/25"
+                    : "border-deep/10 bg-cream hover:border-rose/50"
                     } disabled:opacity-50`}
                 >
                   <CreditCard
@@ -1090,8 +1090,8 @@ const Checkout = () => {
                   onClick={() => setPaymentMethod("UPI")}
                   disabled={isSubmitting}
                   className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition ${paymentMethod === "UPI"
-                      ? "border-rose bg-blush/25"
-                      : "border-deep/10 bg-cream hover:border-rose/50"
+                    ? "border-rose bg-blush/25"
+                    : "border-deep/10 bg-cream hover:border-rose/50"
                     } disabled:opacity-50`}
                 >
                   <Smartphone
@@ -1113,8 +1113,8 @@ const Checkout = () => {
                   onClick={() => setPaymentMethod("NET_BANKING")}
                   disabled={isSubmitting}
                   className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left transition ${paymentMethod === "NET_BANKING"
-                      ? "border-rose bg-blush/25"
-                      : "border-deep/10 bg-cream hover:border-rose/50"
+                    ? "border-rose bg-blush/25"
+                    : "border-deep/10 bg-cream hover:border-rose/50"
                     } disabled:opacity-50`}
                 >
                   <Landmark
@@ -1479,10 +1479,10 @@ const Checkout = () => {
               {notice && (
                 <div
                   className={`mt-5 rounded-xl border p-4 text-xs leading-5 ${notice.toLowerCase().includes("failed") ||
-                      notice.toLowerCase().includes("unable") ||
-                      notice.toLowerCase().includes("error")
-                      ? "border-red-200 bg-red-50 text-red-600"
-                      : "border-rose/25 bg-blush/30 text-deep"
+                    notice.toLowerCase().includes("unable") ||
+                    notice.toLowerCase().includes("error")
+                    ? "border-red-200 bg-red-50 text-red-600"
+                    : "border-rose/25 bg-blush/30 text-deep"
                     }`}
                 >
                   {notice}
