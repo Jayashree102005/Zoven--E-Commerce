@@ -91,7 +91,7 @@ const lookItems = [
   { id: 11, x: "63%", y: "33%" }, { id: 8, x: "72%", y: "88%" },
 ];
 const lookbook = ["photo-1515886657613-9f3515b0c78f", "photo-1490481651871-ab68de25d43d", "photo-1529139574466-a303027c1d8b", "photo-1496747611176-843222e1e57c", "photo-1469334031218-e382a71b716b", "photo-1507679799987-c73779587ccf"];
-const API_URL = import.meta.env.VITE_API_URL || "https://zoven-e-commerce.onrender.com/api";
+const API_URL = import.meta.env.VITE_API_URL || "https://zoven-e-commerce.enzonic.dev/api";
 
 type HomepageCMS = {
   hero?: {
